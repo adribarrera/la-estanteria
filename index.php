@@ -46,11 +46,11 @@ try {
 }
 
 $tituloPagina = "Catálogo";
-$paginaActiva = "inicio";
+$paginaActiva = "catalogo";
 require_once __DIR__ . "/includes/header.php";
 ?>
     <main>
-        <section class="seccion seccion-catalogo" id="catalogo">
+        <section class="seccion">
             <div class="encabezado-seccion">
                 <h1>Catálogo de libros</h1>
                 <?php if ($busqueda !== ""): ?>
@@ -106,7 +106,7 @@ require_once __DIR__ . "/includes/header.php";
             <?php endif; ?>
         </section>
 
-        <section class="seccion seccion-resenas-dest" id="resenas-destacadas">
+        <section class="seccion seccion-alterna" id="resenas-destacadas">
             <div class="encabezado-seccion">
                 <h2>Reseñas destacadas</h2>
                 <p>Lo que está leyendo el club esta semana.</p>

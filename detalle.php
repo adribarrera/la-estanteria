@@ -200,7 +200,7 @@ require_once __DIR__ . "/includes/header.php";
 ?>
 
     <main>
-        <section class="seccion seccion-detalle">
+        <section class="seccion">
             <?php if ($mensajeExito !== ""): ?>
                 <div class="caja-resumen alerta-exito" role="status">
                     <p><?= escapar($mensajeExito) ?></p>
@@ -260,7 +260,7 @@ require_once __DIR__ . "/includes/header.php";
                             <div>
                                 <dt>Estado</dt>
                                 <dd>
-                                    <span class="estado-punto"></span>
+                                    <span class="punto me-2" aria-hidden="true"></span>
                                     <?= escapar($estadosValidos[$libro["estado"]] ?? $libro["estado"]) ?>
                                 </dd>
                             </div>
@@ -298,7 +298,7 @@ require_once __DIR__ . "/includes/header.php";
             </div>
         </section>
 
-        <section class="seccion seccion-resumen">
+        <section class="seccion seccion-alterna seccion-resumen">
             <h2>Resumen</h2>
             <div class="caja-resumen">
                 <p><?= nl2br(escapar($libro["sinopsis"])) ?></p>
@@ -315,7 +315,7 @@ require_once __DIR__ . "/includes/header.php";
             </div>
         </section>
 
-        <section class="seccion seccion-resenas-detalle" id="resenas-libro">
+        <section class="seccion" id="resenas-libro">
             <div class="encabezado-seccion">
                 <h2>Reseñas</h2>
                 <p><?= $totalResenas ?> <?= $totalResenas === 1 ? "opinión de lectores" : "opiniones de lectores" ?></p>

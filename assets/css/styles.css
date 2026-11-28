@@ -21,6 +21,7 @@
     --peligro-hover: #B71C1C;
     --exito: #2E7D32;
     --exito-fondo: rgba(46, 125, 50, 0.1);
+    --peligro-fondo: rgba(198, 40, 40, 0.1);
     --pie-fondo: #8A7F76;
     --pie-texto: #FAF8F2;
     --blanco: #FFFFFF;
@@ -106,12 +107,17 @@ button {
 }
 
 .seccion {
-    padding-left: var(--margen);
-    padding-right: var(--margen);
+    padding: 64px var(--margen);
+}
+
+/* Sección con fondo de tarjeta (reseñas destacadas y resumen del libro) */
+.seccion-alterna {
+    background: var(--tarjeta);
+    border-top: 1px solid var(--borde);
+    border-bottom: 1px solid var(--borde);
 }
 
 /* Al saltar a una sección, la cabecera fija no la tapa */
-#catalogo,
 #resenas-destacadas {
     scroll-margin-top: 106px;
 }
@@ -222,7 +228,8 @@ button {
     color: var(--texto-sec);
 }
 
-.btn-tema {
+/* Cajita de la cabecera: botón de tema y nombre de usuario */
+.chip {
     height: 42px;
     padding: 0 14px;
     display: flex;
@@ -240,38 +247,13 @@ button {
     border-color: var(--acento);
 }
 
-.btn-tema .punto {
-    width: 12px;
-    height: 12px;
+/* Círculo de color: botón de tema y estado del libro */
+.punto {
+    width: 10px;
+    height: 10px;
+    display: inline-block;
     border-radius: 50%;
     background: var(--acento);
-}
-
-.btn-login {
-    height: 42px;
-    padding: 0 16px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 7px;
-    background: var(--acento);
-    color: var(--sobre-acento);
-    border: 1px solid var(--acento);
-    border-radius: 8px;
-    font-size: 13px;
-    font-weight: 700;
-    text-decoration: none;
-    white-space: nowrap;
-    transition: background-color .15s ease, border-color .15s ease, transform .1s ease;
-}
-
-.btn-login:hover {
-    background: var(--acento-hover);
-    border-color: var(--acento-hover);
-}
-
-.btn-login:active {
-    transform: scale(0.98);
 }
 
 /* ---------- Navbar ---------- */
@@ -361,12 +343,17 @@ button {
     text-transform: uppercase;
 }
 
-/* ---------- Catálogo ---------- */
-.seccion-catalogo {
-    padding-top: 54px;
-    padding-bottom: 64px;
+/* ---------- Tarjetas ---------- */
+.resena,
+.caja-info,
+.caja-resumen,
+.tarjeta-form {
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    box-shadow: var(--sombra);
 }
 
+/* ---------- Catálogo ---------- */
 .lista-generos {
     display: flex;
     flex-direction: column;
@@ -476,20 +463,10 @@ button {
 }
 
 /* ---------- Reseñas ---------- */
-.seccion-resenas-dest {
-    padding-top: 56px;
-    padding-bottom: 72px;
-    background: var(--tarjeta);
-    border-top: 1px solid var(--borde);
-}
-
 .resena {
     height: 100%;
     padding: 24px;
     background: var(--fondo);
-    border: 1px solid var(--borde);
-    border-radius: 12px;
-    box-shadow: var(--sombra);
 }
 
 .resena-cabecera {
@@ -555,11 +532,6 @@ button {
 }
 
 /* ---------- Detalle del libro ---------- */
-.seccion-detalle {
-    padding-top: 64px;
-    padding-bottom: 64px;
-}
-
 .detalle-portada {
     width: min(100%, 390px);
     margin: auto;
@@ -595,9 +567,6 @@ button {
     margin-top: 38px;
     padding: 22px 26px;
     background: var(--tarjeta);
-    border: 1px solid var(--borde);
-    border-radius: 12px;
-    box-shadow: var(--sombra);
 }
 
 .caja-info dl>div {
@@ -621,23 +590,6 @@ button {
     font-weight: 600;
 }
 
-.estado-punto {
-    width: 8px;
-    height: 8px;
-    display: inline-block;
-    margin-right: 6px;
-    background: var(--acento);
-    border-radius: 50%;
-}
-
-.seccion-resumen {
-    padding-top: 58px;
-    padding-bottom: 64px;
-    background: var(--tarjeta);
-    border-top: 1px solid var(--borde);
-    border-bottom: 1px solid var(--borde);
-}
-
 .seccion-resumen h2 {
     margin-bottom: 24px;
 }
@@ -645,8 +597,6 @@ button {
 .caja-resumen {
     padding: 28px 32px;
     background: var(--fondo);
-    border: 1px solid var(--borde);
-    border-radius: 12px;
 }
 
 .caja-resumen p {
@@ -654,11 +604,6 @@ button {
     font-family: var(--fuente-titulo);
     font-size: 17px;
     line-height: 1.8;
-}
-
-.seccion-resenas-detalle {
-    padding-top: 64px;
-    padding-bottom: 76px;
 }
 
 .resenas-apiladas {
@@ -681,19 +626,11 @@ button {
 }
 
 /* ---------- Formularios ---------- */
-.pagina-form {
-    padding-top: 64px;
-    padding-bottom: 80px;
-}
-
 .tarjeta-form {
     max-width: 900px;
     margin: 0 auto;
     padding: 38px 48px 44px;
     background: var(--tarjeta);
-    border: 1px solid var(--borde);
-    border-radius: 16px;
-    box-shadow: var(--sombra);
 }
 
 .cabecera-form {
@@ -729,7 +666,8 @@ button {
 
 .campo input,
 .campo select,
-.campo textarea {
+.campo textarea,
+.form-estado-rapido select {
     width: 100%;
     padding: 12px 13px;
     background: var(--campo);
@@ -751,9 +689,16 @@ button {
 
 .campo input:focus,
 .campo select:focus,
-.campo textarea:focus {
+.campo textarea:focus,
+.form-estado-rapido select:focus {
     border-color: var(--acento);
     outline: 2px solid var(--acento);
+}
+
+/* El selector de estado va en línea con su botón: más compacto */
+.form-estado-rapido select {
+    width: auto;
+    padding: 8px 12px;
 }
 
 .form-extras {
@@ -816,6 +761,19 @@ button {
 .btn:focus-visible {
     outline: 3px solid var(--acento);
     outline-offset: 2px;
+}
+
+/* Botones de la cabecera: misma altura que el buscador */
+.btn-cabecera {
+    height: 42px;
+    min-width: 0;
+    padding: 0 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    font-size: 13px;
+    white-space: nowrap;
 }
 
 /* Colores de cada estado con las variables de Bootstrap */
@@ -889,7 +847,11 @@ button {
         --margen: 18px;
     }
 
-    #catalogo,
+    .seccion {
+        padding-top: 44px;
+        padding-bottom: 44px;
+    }
+
     #resenas-destacadas {
         scroll-margin-top: 90px;
     }
@@ -959,11 +921,6 @@ button {
     }
 
     /* Catálogo y reseñas */
-    .seccion-catalogo {
-        padding-top: 38px;
-        padding-bottom: 48px;
-    }
-
     .lista-generos {
         gap: 44px;
     }
@@ -981,21 +938,11 @@ button {
         flex-basis: 100%;
     }
 
-    .seccion-resenas-dest {
-        padding-top: 42px;
-        padding-bottom: 50px;
-    }
-
     .resena {
         padding: 20px;
     }
 
     /* Detalle */
-    .seccion-detalle {
-        padding-top: 40px;
-        padding-bottom: 48px;
-    }
-
     .detalle-portada {
         width: min(76vw, 300px);
     }
@@ -1013,22 +960,12 @@ button {
         grid-template-columns: 84px 1fr;
     }
 
-    .seccion-resumen {
-        padding-top: 44px;
-        padding-bottom: 48px;
-    }
-
     .caja-resumen {
         padding: 22px;
     }
 
     .caja-resumen p {
         font-size: 16px;
-    }
-
-    .seccion-resenas-detalle {
-        padding-top: 48px;
-        padding-bottom: 54px;
     }
 
     .resenas-apiladas .resena {
@@ -1042,10 +979,6 @@ button {
     }
 
     /* Formularios */
-    .pagina-form {
-        padding: 38px 14px 54px;
-    }
-
     .tarjeta-form {
         padding: 28px 20px 30px;
     }
@@ -1084,8 +1017,7 @@ button {
     }
 }
 
-/* ---------- Acceso y registro ----------
-   Va al final a propósito porque ajusta el título del login por encima de las reglas móviles. */
+/* ---------- Acceso y registro ---------- */
 .tarjeta-auth {
     max-width: 580px;
 }
@@ -1094,11 +1026,6 @@ button {
     margin-bottom: 24px;
     padding-bottom: 20px;
     text-align: center;
-}
-
-.cabecera-auth h1 {
-    margin-top: 6px;
-    font-size: clamp(32px, 4vw, 44px);
 }
 
 .cabecera-auth p:last-child {
@@ -1155,35 +1082,30 @@ button {
     cursor: pointer;
 }
 
-/* Avisos de validación en formularios PHP */
+/* Alertas: misma forma, cambia el color */
+.alerta-exito,
 .alerta-error {
     margin-bottom: 20px;
-    background-color: var(--acento);
+    border-left: 4px solid var(--exito);
+    background: var(--exito-fondo);
 }
 
+.alerta-error {
+    border-left-color: var(--peligro);
+    background: var(--peligro-fondo);
+}
+
+.alerta-exito p,
 .alerta-error p {
     font-size: 14px;
-    color: var(--fondo);
 }
 
-/* Alertas de éxito y controles CRUD en detalle.php */
-.alerta-exito {
-    border-left: 4px solid var(--exito);
-    background-color: var(--exito-fondo);
-    color: inherit;
-    margin-bottom: 1.5rem;
-}
+/* Controles CRUD en detalle.php */
 
 .tarjeta-form-resena {
     margin-top: 2rem;
 }
 
-.form-estado-rapido select {
-    padding: 8px 12px;
-    border-radius: 8px;
-    border: 1px solid var(--borde);
-    background: transparent;
-}
 
 /* Eliminar reseña propia */
 .btn-texto-peligro {

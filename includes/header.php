@@ -53,22 +53,22 @@ $busquedaActual = $_GET["q"] ?? "";
                         <span aria-hidden="true">⌕</span>
                     </form>
 
-                    <button type="button" class="btn-tema" aria-pressed="false">
+                    <button type="button" class="chip btn-tema" aria-pressed="false">
                         <span class="punto" aria-hidden="true"></span>
                         <span class="texto">Tema oscuro</span>
                     </button>
 
                     <!-- Si hay sesión iniciada mostramos su usuario y Salir. Si no, el botón de Login -->
                     <?php if (isset($_SESSION["id_usuario"])): ?>
-                        <span class="btn-tema" title="<?= escapar($_SESSION["nombre_completo"] ?? "") ?>">
+                        <span class="chip" title="<?= escapar($_SESSION["nombre_completo"] ?? "") ?>">
                             @<?= escapar($_SESSION["nombre_usuario"]) ?>
                         </span>
 
-                        <a href="logout.php" class="btn-login" aria-label="Cerrar sesión">
+                        <a href="logout.php" class="btn btn-primario btn-cabecera" aria-label="Cerrar sesión">
                             <span>Salir</span>
                         </a>
                     <?php else: ?>
-                        <a href="login.php" class="btn-login" aria-label="Iniciar Sesión o registrarse">
+                        <a href="login.php" class="btn btn-primario btn-cabecera" aria-label="Iniciar Sesión o registrarse">
                             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                                 stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                 <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
@@ -85,8 +85,7 @@ $busquedaActual = $_GET["q"] ?? "";
         <nav class="barra-enlaces navbar navbar-expand-md" aria-label="Navegación principal">
             <div class="collapse navbar-collapse menu-principal" id="menu-enlaces">
                 <div class="navbar-nav">
-                    <a href="index.php" <?= $paginaActiva === 'inicio' ? 'class="activo" aria-current="page"' : '' ?>>Inicio</a>
-                    <a href="index.php#catalogo" <?= $paginaActiva === 'catalogo' ? 'class="activo" aria-current="page"' : '' ?>>Catálogo</a>
+                    <a href="index.php" <?= $paginaActiva === 'catalogo' ? 'class="activo" aria-current="page"' : '' ?>>Catálogo</a>
                     <a href="index.php#resenas-destacadas">Reseñas recientes</a>
                     <a href="formulario.php" <?= $paginaActiva === 'formulario' ? 'class="activo" aria-current="page"' : '' ?>>Añadir libro</a>
                 </div>

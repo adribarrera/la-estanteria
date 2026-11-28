@@ -119,7 +119,7 @@ $paginaActiva = "login";
 require_once __DIR__ . "/includes/header.php";
 ?>
 
-    <main class="seccion pagina-form">
+    <main class="seccion">
         <div class="tarjeta-form tarjeta-auth">
             <div class="cabecera-form cabecera-auth">
                 <p class="sobretitulo">Comunidad lectora</p>
