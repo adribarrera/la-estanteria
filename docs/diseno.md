@@ -15,7 +15,7 @@
 
 ## 2. Paleta de colores
 
-Los valores coinciden con las variables CSS de `styles.css`.
+Los valores coinciden con las variables CSS de `styles.css` (modo claro) y `dark-theme.css` (modo oscuro).
 
 ### Modo claro (papel y tinta)
 
@@ -71,7 +71,7 @@ Se activa con `data-tema="oscuro"` en `<html>`.
 
 - Georgia es una fuente del sistema, por lo que no requiere descarga.
 - Inter se declara como primera opción; si no está instalada, se usa la fuente del sistema. Está bajo licencia SIL Open Font License 1.1.
-- Escala orientativa: títulos de página entre 28 y 62 px (`clamp`), cabecera de sección 22 px, cuerpo 15–17 px, texto pequeño 13 px.
+- Escala orientativa: títulos de página entre 36 y 62 px (`clamp` en el detalle, 42 px en los formularios), títulos de sección 30 px (26 px en móvil), cuerpo 15–17 px, texto pequeño 13 px.
 - Interlineado del cuerpo: 1,5.
 
 ## 4. Wireframes
@@ -114,7 +114,55 @@ Campos obligatorios para poder iniciar sesión/registrarse dependiendo del estad
 |---|---|
 | ![Registrarse escritorio](img/login-registro.png) | ![Registrarse móvil](img/login-registro-movil.jpg) |
 
-## 5. Atribuciones
+## 5. Implementación de los estilos
+
+### Bootstrap y estilos propios
+
+Usamos Bootstrap 5.3.3 enlazado por CDN junto con estilos propios. Bootstrap se encarga de la estructura y el comportamiento; el aspecto visual es nuestro.
+
+| Con Bootstrap | Con estilos propios |
+|---|---|
+| Navbar con menú hamburguesa en móvil (`navbar`, `collapse`) | Colores, tipografía y forma de todos los elementos |
+| Rejilla de columnas (`row`, `col-*`) en reseñas, detalle y formularios | Rejilla de portadas: son 5 por fila y no encajan en las 12 columnas de Bootstrap |
+| Utilidades de alineación y espaciado (`d-flex`, `gap-*`, `mt-*`…) | Campos, alertas y tarjetas: los de Bootstrap tienen colores fijos que no cambian con nuestro modo oscuro |
+| Base de los botones (`.btn`), con nuestros colores en sus variables `--bs-btn-*` | |
+| Normalización de estilos del navegador (Reboot) | |
+
+Bootstrap carga antes que nuestras hojas para que nuestros estilos lo sobrescriban. Como Reboot añade márgenes a títulos y párrafos con selectores de etiqueta, nuestro reset usa también selectores de etiqueta: a igual especificidad, gana el que se carga después.
+
+### Organización de las hojas de estilo
+
+Seguimos la estructura modular de hojas externas, con el tema oscuro como hoja aparte:
+
+| Archivo | Contenido |
+|---|---|
+| `components.css` | Piezas que se repiten en varias páginas: cabecera, navbar, pie, títulos, tarjetas, portadas, reseñas, formularios, botones y alertas |
+| `styles.css` | Variables del modo claro, estilos base y lo propio de cada página: catálogo, detalle y acceso |
+| `responsive.css` | Adaptación a pantallas pequeñas |
+| `dark-theme.css` | Variables del modo oscuro |
+
+Para decidir dónde va una regla: si está dentro de un `@media`, va en `responsive.css`; si solo se aplica en modo oscuro, en `dark-theme.css`; si se usa en más de una página, en `components.css`; el resto, en `styles.css`.
+
+Se cargan en este orden, de lo general a lo particular: Bootstrap, `components.css`, `styles.css`, `responsive.css` y `dark-theme.css`. Así, los estilos de cada página pueden ajustar un componente y la adaptación a móvil se aplica sobre todo lo anterior.
+
+### Puntos de corte
+
+Usamos los mismos que Bootstrap para que la estructura y el menú cambien a la vez:
+
+- **Menos de 768 px** (`md`): menú hamburguesa, columnas apiladas y márgenes de móvil.
+- **Menos de 576 px** (`sm`): las portadas pasan de 5 a 2 por fila. Entre 576 y 767 px todavía caben 5.
+
+### Componentes reutilizados
+
+- Los tres formularios (libro, reseña y acceso) comparten `.tarjeta-form`, `.cabecera-form` y `.campo`. El de acceso solo añade un modificador para ser más estrecho y centrado.
+- Todas las secciones usan `.seccion` con el mismo espaciado; las que tienen fondo de tarjeta añaden `.seccion-alterna`.
+- Las alertas de error y de éxito tienen la misma forma y solo cambia el color.
+
+### Navegación implementada
+
+Respecto a los wireframes, quitamos el enlace «Inicio» de la navbar porque llevaba al mismo sitio que «Catálogo». El logo también lleva a la página principal.
+
+## 6. Atribuciones
 
 - Fuentes: Inter (SIL OFL 1.1) y Georgia (fuente del sistema).
 - Wireframes: elaborados por el equipo con Figma a partir de bocetos a mano.

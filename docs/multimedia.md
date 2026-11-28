@@ -93,41 +93,33 @@ ffmpeg -ss 0 -t 9 -i 4860897-uhd_4096_2160_25fps.mp4 -ss 1.5 -t 7 -i 5381802-uhd
 
 El logo es un libro abierto con un marcapáginas terracota. Lo diseñamos en Figma partiendo de tres propuestas (libro abierto, lomos en la balda y libro con pluma) y elegimos el libro abierto porque es el que mejor se reconoce en pequeño. Después escribimos el SVG a mano con trazados vectoriales (`<path>` con coordenadas relativas) para dejarlo lo más ligero posible: menos de 1 KB, sin imágenes, sin fuentes y sin metadatos. Se ve nítido a cualquier tamaño.
 
-El nombre "La Estantería" y el lema "Club de lectura" no van dentro del SVG, sino como texto HTML con CSS al lado del dibujo. Así el logo pesa mucho menos, el texto se puede seleccionar, lo leen los buscadores y los lectores de pantalla, y usa la misma tipografía que el resto de la web.
+El nombre "La Estantería" no va dentro del SVG, sino como texto HTML al lado del dibujo. Así el logo pesa mucho menos, el texto se puede seleccionar, lo leen los buscadores y los lectores de pantalla, y usa la misma tipografía que el resto de la web.
 
 Los colores del SVG son variables CSS (`--logo-tinta`, `--logo-acento`) con los colores del tema claro como valor por defecto, de modo que el logo cambia solo con el tema oscuro. El favicon es una versión simplificada (sin las líneas de texto y con trazo más grueso) para que se distinga a 16 px, y cambia a colores claros si el navegador está en modo oscuro. Todos los navegadores actuales admiten favicon en SVG, así que no hace falta versión PNG.
 
-Para que el logo cambie con el tema y se anime, el SVG se pega en línea dentro del enlace de la cabecera (como `<img>`, el CSS de la página no le llega):
+En la cabecera, el SVG se inserta en línea con `readfile()` de PHP. Así el archivo solo existe en un sitio y el CSS de la página llega al dibujo (como `<img>` no le llegaría):
 
-```html
-<link rel="icon" href="assets/media/logo/favicon.svg" type="image/svg+xml">
-
-<a class="logo" href="index.php" aria-label="La Estantería, ir al catálogo">
-  <!-- contenido de assets/media/logo/la-estanteria-libro.svg, cambiando role="img" aria-label="La Estantería" por aria-hidden="true" -->
-  <span class="logo__nombre">
-    <span class="logo__titulo">La Estantería</span>
-    <span class="logo__lema">Club de lectura</span>
-  </span>
+```php
+<a href="index.php" class="marca">
+    <span class="marca-icono" aria-hidden="true">
+        <?php readfile(__DIR__ . "/../assets/media/logo/la-estanteria-libro.svg"); ?>
+    </span>
+    <span>La Estantería</span>
 </a>
 ```
 
+El `<span>` lleva `aria-hidden="true"` porque el nombre ya está escrito al lado y un lector de pantalla lo leería dos veces.
+
+Los colores del dibujo se definen en `styles.css` (modo claro) y `dark-theme.css` (modo oscuro):
+
 ```css
 :root { --logo-tinta: #2B2622; --logo-acento: #B5532E; }
-.tema-oscuro { --logo-tinta: #F4EDE1; --logo-acento: #D9774F; }
-.logo { display: inline-flex; align-items: center; gap: 14px; text-decoration: none; border-radius: 8px; }
-.logo svg { width: 64px; height: 64px; flex: none; }
-.logo__nombre { display: flex; flex-direction: column; gap: 4px; }
-.logo__titulo { font-family: "Libre Baskerville", Georgia, serif; font-weight: 700; font-size: 1.9rem; line-height: 1; color: var(--logo-tinta); }
-.logo__lema { font-family: Inter, system-ui, sans-serif; font-weight: 600; font-size: 0.72rem; letter-spacing: 0.3em; text-transform: uppercase; color: var(--logo-acento); }
-.logo .le-libro, .logo .le-marcapaginas { transform-box: fill-box; transition: transform 0.3s ease; }
-.logo .le-libro { transform-origin: center bottom; }
-.logo:hover .le-marcapaginas, .logo:focus-visible .le-marcapaginas { transform: translateY(5px); }
-.logo:hover .le-libro, .logo:focus-visible .le-libro { transform: scale(1.04); }
-.logo:focus-visible { outline: 3px solid var(--logo-acento); outline-offset: 4px; }
-@media (prefers-reduced-motion: reduce) { .logo .le-libro, .logo .le-marcapaginas { transition: none; } }
+:root[data-tema="oscuro"] { --logo-tinta: #F4EDE1; --logo-acento: #D9774F; }
 ```
 
-Al pasar el ratón o al llegar con el teclado, el marcapáginas baja un poco y el libro crece ligeramente; con "reducir movimiento" activado no se anima. La clase `tema-oscuro` es la que se ponga en `<body>` o `<html>` al pulsar el botón de tema; si el equipo usa otro nombre, solo hay que cambiarlo aquí. Libre Baskerville e Inter se pueden cargar desde Google Fonts; si no se cargan, el título usa Georgia y el lema la fuente del sistema.
+Al pasar el ratón o al llegar con el teclado, el logo crece un poco (`transform: scale(1.08)` con una transición de 0,3 s).
+
+El favicon se enlaza en la cabecera con `<link rel="icon" type="image/svg+xml" href="assets/media/logo/favicon.svg">`.
 
 ## Animación
 
