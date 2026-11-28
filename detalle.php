@@ -200,7 +200,7 @@ require_once __DIR__ . "/includes/header.php";
 ?>
 
     <main>
-        <section class="seccion seccion-detalle">
+        <section class="seccion">
             <?php if ($mensajeExito !== ""): ?>
                 <div class="caja-resumen alerta-exito" role="status">
                     <p><?= escapar($mensajeExito) ?></p>
@@ -215,18 +215,21 @@ require_once __DIR__ . "/includes/header.php";
                 </div>
             <?php endif; ?>
 
-            <div class="detalle-rejilla">
-                <div class="detalle-portada">
-                    <div class="portada">
-                        <?php if ($tieneImagen): ?>
-                            <img src="<?= escapar($rutaRelativaPortada) ?>" alt="Portada de <?= escapar($libro["titulo"]) ?>">
-                        <?php else: ?>
-                            <em><?= escapar($libro["titulo"]) ?></em>
-                        <?php endif; ?>
+            <!-- Portada e información del libro -->
+            <div class="row g-5 align-items-center">
+                <div class="col-md-5">
+                    <div class="detalle-portada">
+                        <div class="portada">
+                            <?php if ($tieneImagen): ?>
+                                <img src="<?= escapar($rutaRelativaPortada) ?>" alt="Portada de <?= escapar($libro["titulo"]) ?>">
+                            <?php else: ?>
+                                <em><?= escapar($libro["titulo"]) ?></em>
+                            <?php endif; ?>
+                        </div>
                     </div>
                 </div>
 
-                <div class="info-libro">
+                <div class="col-md-7 info-libro">
                     <p class="sobretitulo">Libro seleccionado</p>
                     <h1><?= escapar($libro["titulo"]) ?></h1>
 
@@ -257,7 +260,7 @@ require_once __DIR__ . "/includes/header.php";
                             <div>
                                 <dt>Estado</dt>
                                 <dd>
-                                    <span class="estado-punto"></span>
+                                    <span class="punto me-2" aria-hidden="true"></span>
                                     <?= escapar($estadosValidos[$libro["estado"]] ?? $libro["estado"]) ?>
                                 </dd>
                             </div>
@@ -265,11 +268,12 @@ require_once __DIR__ . "/includes/header.php";
                     </div>
 
                     <?php if ($usuarioLogueado !== null): ?>
-                        <div class="detalle-acciones-gestion">
+                        <!-- Acciones de gestión del libro -->
+                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mt-3">
                             <!-- Formulario para actualizar el estado -->
-                            <form action="detalle.php?id=<?= $idLibro ?>" method="post" class="form-estado-rapido">
+                            <form action="detalle.php?id=<?= $idLibro ?>" method="post" class="form-estado-rapido d-flex align-items-center gap-2">
                                 <input type="hidden" name="accion" value="actualizar_estado">
-                                <label class="sr-only" for="select-estado">Cambiar estado de lectura</label>
+                                <label class="visually-hidden" for="select-estado">Cambiar estado de lectura</label>
                                 <select name="estado" id="select-estado">
                                     <?php foreach ($estadosValidos as $clave => $etiqueta): ?>
                                         <option value="<?= escapar($clave) ?>" <?= $libro["estado"] === $clave ? "selected" : "" ?>>
@@ -281,9 +285,9 @@ require_once __DIR__ . "/includes/header.php";
                             </form>
 
                             <!-- Enlace a edición completa y formulario para borrar -->
-                            <div class="detalle-botones-crud">
+                            <div class="d-flex align-items-center gap-2">
                                 <a href="formulario.php?id=<?= $idLibro ?>" class="btn btn-secundario">Editar libro</a>
-                                <form action="detalle.php?id=<?= $idLibro ?>" method="post" class="form-inline-crud">
+                                <form action="detalle.php?id=<?= $idLibro ?>" method="post">
                                     <input type="hidden" name="accion" value="eliminar_libro">
                                     <button type="submit" class="btn btn-peligro">Eliminar libro</button>
                                 </form>
@@ -294,7 +298,7 @@ require_once __DIR__ . "/includes/header.php";
             </div>
         </section>
 
-        <section class="seccion seccion-resumen">
+        <section class="seccion seccion-alterna seccion-resumen">
             <h2>Resumen</h2>
             <div class="caja-resumen">
                 <p><?= nl2br(escapar($libro["sinopsis"])) ?></p>
@@ -311,7 +315,7 @@ require_once __DIR__ . "/includes/header.php";
             </div>
         </section>
 
-        <section class="seccion seccion-resenas-detalle" id="resenas-libro">
+        <section class="seccion" id="resenas-libro">
             <div class="encabezado-seccion">
                 <h2>Reseñas</h2>
                 <p><?= $totalResenas ?> <?= $totalResenas === 1 ? "opinión de lectores" : "opiniones de lectores" ?></p>
@@ -338,7 +342,7 @@ require_once __DIR__ . "/includes/header.php";
                                 </div>
 
                                 <?php if ($esAutorResena): ?>
-                                    <form action="detalle.php?id=<?= $idLibro ?>" method="post" class="form-borrar-resena">
+                                    <form action="detalle.php?id=<?= $idLibro ?>" method="post" class="ms-auto">
                                         <input type="hidden" name="accion" value="eliminar_resena">
                                         <input type="hidden" name="id_resena" value="<?= (int) $resena["id_resena"] ?>">
                                         <button type="submit" class="btn-texto-peligro" aria-label="Eliminar mi reseña">Eliminar</button>
@@ -360,13 +364,13 @@ require_once __DIR__ . "/includes/header.php";
                 <?php if ($usuarioLogueado === null): ?>
                     <div class="caja-resumen">
                         <p>Para publicar tu valoración necesitas entrar con tu cuenta del club.</p>
-                        <a href="login.php" class="btn btn-primario" style="margin-top: 12px;">Iniciar sesión o registrarse</a>
+                        <a href="login.php" class="btn btn-primario mt-3">Iniciar sesión o registrarse</a>
                     </div>
                 <?php else: ?>
                     <form id="form-resena" action="detalle.php?id=<?= $idLibro ?>" method="post">
                         <input type="hidden" name="accion" value="crear_resena">
-                        <div class="form-rejilla">
-                            <label class="campo campo-ancho">
+                        <div class="row gx-3 gy-4">
+                            <label class="campo col-12">
                                 <span>Puntuación <b>*</b></span>
                                 <select name="puntuacion" required>
                                     <option value="" selected disabled>Selecciona una nota</option>
@@ -377,7 +381,7 @@ require_once __DIR__ . "/includes/header.php";
                                     <option value="1">★☆☆☆☆ (1 - No me gustó)</option>
                                 </select>
                             </label>
-                            <label class="campo campo-ancho">
+                            <label class="campo col-12">
                                 <span>Comentario <b>*</b></span>
                                 <textarea name="comentario" rows="4" required placeholder="Comparte tu opinión sobre el libro..."></textarea>
                             </label>

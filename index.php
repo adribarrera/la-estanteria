@@ -46,17 +46,17 @@ try {
 }
 
 $tituloPagina = "Catálogo";
-$paginaActiva = "inicio";
+$paginaActiva = "catalogo";
 require_once __DIR__ . "/includes/header.php";
 ?>
     <main>
-        <section class="seccion seccion-catalogo" id="catalogo">
+        <section class="seccion">
             <div class="encabezado-seccion">
                 <h1>Catálogo de libros</h1>
                 <?php if ($busqueda !== ""): ?>
                     <p>
                         Resultados para <strong>"<?= escapar($busqueda) ?>"</strong> ·
-                        <a href="index.php" class="enlace-limpiar-busqueda">Ver todo el catálogo</a>
+                        <a href="index.php">Ver todo el catálogo</a>
                     </p>
                 <?php else: ?>
                     <p>Explora las lecturas seleccionadas por nuestra comunidad.</p>
@@ -68,7 +68,7 @@ require_once __DIR__ . "/includes/header.php";
                     <p><?= escapar($errorBBDD) ?></p>
                 </div>
             <?php elseif (empty($librosPorGenero)): ?>
-                <div class="caja-resumen estado-vacio">
+                <div class="caja-resumen">
                     <p>No hemos encontrado ningún libro que coincida con tu búsqueda.</p>
                     <a href="formulario.php" class="btn btn-primario">Añadir un libro nuevo</a>
                 </div>
@@ -106,37 +106,40 @@ require_once __DIR__ . "/includes/header.php";
             <?php endif; ?>
         </section>
 
-        <section class="seccion seccion-resenas-dest" id="resenas-destacadas">
+        <section class="seccion seccion-alterna" id="resenas-destacadas">
             <div class="encabezado-seccion">
                 <h2>Reseñas destacadas</h2>
                 <p>Lo que está leyendo el club esta semana.</p>
             </div>
 
             <?php if (empty($resenasDestacadas)): ?>
-                <div class="caja-resumen estado-vacio">
+                <div class="caja-resumen">
                     <p>Aún no hay reseñas publicadas. Entra en cualquier libro del catálogo y deja la primera.</p>
                 </div>
             <?php else: ?>
-                <div class="rejilla-resenas">
+                <!-- Tres reseñas por fila en escritorio, una en móvil -->
+                <div class="row g-3">
                     <?php foreach ($resenasDestacadas as $resena): ?>
                         <?php
                         // Nos aseguramos que la puntuación esté entre 1 y 5 y generamos las estrellas que se ven
                         $puntos = max(1, min(5, (int) $resena["puntuacion"]));
                         $estrellas = str_repeat("★", $puntos) . str_repeat("☆", 5 - $puntos);
                         ?>
-                        <article class="resena">
-                            <div class="resena-cabecera">
-                                <div class="avatar" aria-hidden="true"></div>
-                                <div>
-                                    <strong><?= escapar($resena["nombre_completo"]) ?></strong>
-                                    <span class="estrellas" role="img" aria-label="<?= $puntos ?> de 5 estrellas"><?= $estrellas ?></span>
+                        <div class="col-md-4">
+                            <article class="resena">
+                                <div class="resena-cabecera">
+                                    <div class="avatar" aria-hidden="true"></div>
+                                    <div>
+                                        <strong><?= escapar($resena["nombre_completo"]) ?></strong>
+                                        <span class="estrellas" role="img" aria-label="<?= $puntos ?> de 5 estrellas"><?= $estrellas ?></span>
+                                    </div>
                                 </div>
-                            </div>
-                            <p><?= escapar($resena["comentario"]) ?></p>
-                            <p class="resena-libro-ref">
-                                En <a href="detalle.php?id=<?= (int) $resena["id_libro"] ?>"><?= escapar($resena["titulo_libro"]) ?></a>
-                            </p>
-                        </article>
+                                <p><?= escapar($resena["comentario"]) ?></p>
+                                <p>
+                                    En <a href="detalle.php?id=<?= (int) $resena["id_libro"] ?>"><?= escapar($resena["titulo_libro"]) ?></a>
+                                </p>
+                            </article>
+                        </div>
                     <?php endforeach; ?>
                 </div>
             <?php endif; ?>
