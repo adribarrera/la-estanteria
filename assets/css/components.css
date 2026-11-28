@@ -1,0 +1,602 @@
+/* Componentes que se repiten en varias páginas */
+
+/* ---------- Cabecera ---------- */
+.cabecera-fija {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--fondo);
+}
+
+.cabecera {
+    min-height: 96px;
+    padding: 22px var(--margen);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+    border-bottom: 1px solid var(--borde);
+}
+
+.marca {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    font-family: var(--fuente-titulo);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--texto);
+    text-decoration: none;
+}
+
+.marca-icono {
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    overflow: hidden;
+    background: var(--fondo);
+    border: 2px solid var(--acento);
+    border-radius: 50%;
+}
+
+.marca-icono svg {
+    width: 100%;
+    height: 100%;
+    padding: 5px;
+    transition: transform .3s ease;
+}
+
+.marca:hover .marca-icono svg,
+.marca:focus-visible .marca-icono svg {
+    transform: scale(1.08);
+}
+
+.cabecera-acciones {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.buscador {
+    width: 360px;
+    height: 42px;
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--campo);
+    border: 1px solid var(--borde-fuerte);
+    border-radius: 8px;
+}
+
+.buscador:focus-within {
+    border-color: var(--acento);
+    outline: 2px solid var(--acento);
+}
+
+.buscador input {
+    width: 100%;
+    background: transparent;
+    border: 0;
+    outline: none;
+    font-size: 13px;
+}
+
+/* El buscador encoge si falta espacio */
+.cabecera .navbar-collapse,
+.cabecera-acciones,
+.buscador,
+.buscador input {
+    min-width: 0;
+}
+
+.buscador input::placeholder {
+    color: var(--texto-sec);
+}
+
+.buscador span:last-child {
+    font-size: 22px;
+    line-height: 1;
+    color: var(--texto-sec);
+}
+
+/* Cajita de la cabecera: botón de tema y nombre de usuario */
+.chip {
+    height: 42px;
+    padding: 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--tarjeta);
+    border: 1px solid var(--borde-fuerte);
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.btn-tema:hover {
+    border-color: var(--acento);
+}
+
+/* Círculo de color: botón de tema y estado del libro */
+.punto {
+    width: 10px;
+    height: 10px;
+    display: inline-block;
+    border-radius: 50%;
+    background: var(--acento);
+}
+
+/* ---------- Navbar ---------- */
+/* Botón hamburguesa */
+.navbar-toggler {
+    padding: 4px 12px;
+    color: var(--texto);
+    border-color: var(--borde-fuerte);
+    font-size: 22px;
+    line-height: 1;
+}
+
+.barra-enlaces {
+    padding: 0 var(--margen);
+    background: var(--tarjeta);
+    border-bottom: 1px solid var(--borde-fuerte);
+}
+
+.barra-enlaces .navbar-nav {
+    min-height: 50px;
+    gap: 36px;
+}
+
+.barra-enlaces a {
+    position: relative;
+    padding: 16px 0 12px;
+    color: var(--texto);
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* Subrayado de la pestaña activa */
+.barra-enlaces a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    height: 3px;
+}
+
+.barra-enlaces a:hover::after,
+.barra-enlaces a.activo::after {
+    background: var(--acento);
+}
+
+.barra-enlaces a.activo {
+    color: var(--acento);
+}
+
+/* ---------- Pie ---------- */
+.pie {
+    min-height: 102px;
+    padding: 32px var(--margen);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    background: var(--pie-fondo);
+    border-top: 1px solid var(--borde-fuerte);
+    color: var(--pie-texto);
+    font-size: 13px;
+}
+
+.pie nav {
+    display: flex;
+    gap: 24px;
+}
+
+.pie a {
+    color: var(--pie-texto);
+    text-underline-offset: 3px;
+}
+
+.pie a:hover {
+    color: var(--blanco);
+}
+
+/* ---------- Títulos ---------- */
+.encabezado-seccion {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 38px;
+}
+
+.encabezado-seccion h1,
+.encabezado-seccion h2,
+.seccion-resumen h2 {
+    font-family: var(--fuente-titulo);
+    font-size: 30px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+}
+
+.encabezado-seccion h1 {
+    font-size: clamp(28px, 3vw, 39px);
+}
+
+.encabezado-seccion>p {
+    max-width: 360px;
+    color: var(--texto-sec);
+    font-size: 13px;
+    text-align: right;
+}
+
+.sobretitulo {
+    color: var(--acento);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+.info-libro h1,
+.cabecera-form h1 {
+    margin-top: 9px;
+    font-family: var(--fuente-titulo);
+    font-size: clamp(38px, 5vw, 62px);
+    font-weight: 500;
+    letter-spacing: -0.03em;
+    line-height: 1;
+}
+
+/* ---------- Tarjetas ---------- */
+.resena,
+.caja-info,
+.caja-resumen,
+.tarjeta-form {
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    box-shadow: var(--sombra);
+}
+
+/* ---------- Portadas ---------- */
+/* Marcador de portada */
+.portada {
+    position: relative;
+    aspect-ratio: 2 / 3;
+    background: var(--tarjeta);
+    border: 1px solid var(--borde-fuerte);
+    border-radius: 8px;
+    box-shadow: var(--sombra);
+    overflow: hidden;
+    transition: transform .15s ease, border-color .15s ease;
+}
+
+.portada::before {
+    content: "";
+    position: absolute;
+    inset: 0 auto 0 0;
+    width: 8px;
+    background: var(--acento);
+    opacity: .55;
+}
+
+/* La imagen siempre llena la caja, sea cual sea su ancho */
+.portada img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.portada em {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 2px 6px;
+    color: var(--texto-sec);
+    background: var(--fondo);
+    border: 1px solid var(--borde);
+    border-radius: 4px;
+    font-style: normal;
+    font-family: ui-monospace, monospace;
+    font-size: 9px;
+    letter-spacing: .06em;
+    white-space: nowrap;
+}
+
+/* ---------- Reseñas ---------- */
+.resena {
+    height: 100%;
+    padding: 24px;
+    background: var(--fondo);
+}
+
+.resena-cabecera {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.resena strong {
+    display: block;
+    margin-bottom: 2px;
+    font-size: 13px;
+}
+
+.resena>p {
+    margin-top: 18px;
+    color: var(--texto-sec);
+    font-family: var(--fuente-titulo);
+    font-size: 15px;
+    line-height: 1.65;
+}
+
+.avatar {
+    position: relative;
+    width: 38px;
+    height: 38px;
+    flex: none;
+    overflow: hidden;
+    background: var(--tarjeta);
+    border: 1px solid var(--borde-fuerte);
+    border-radius: 50%;
+}
+
+/* Silueta de persona: cabeza (::before) y hombros (::after) */
+.avatar::before,
+.avatar::after {
+    content: "";
+    position: absolute;
+    border: 1.5px solid var(--texto-sec);
+}
+
+.avatar::before {
+    top: 7px;
+    left: 13px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+}
+
+.avatar::after {
+    bottom: -7px;
+    left: 7px;
+    width: 23px;
+    height: 21px;
+    border-radius: 50% 50% 0 0;
+}
+
+.estrellas {
+    display: flex;
+    gap: 2px;
+    color: var(--acento);
+    font-size: 16px;
+}
+
+/* ---------- Caja de texto ---------- */
+.caja-resumen {
+    padding: 28px 32px;
+    background: var(--fondo);
+}
+
+.caja-resumen p {
+    max-width: 980px;
+    font-family: var(--fuente-titulo);
+    font-size: 17px;
+    line-height: 1.8;
+}
+
+/* ---------- Formularios ---------- */
+.tarjeta-form {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 38px 48px 44px;
+    background: var(--tarjeta);
+}
+
+.cabecera-form {
+    margin-bottom: 34px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--borde-fuerte);
+}
+
+.cabecera-form h1 {
+    font-size: 42px;
+}
+
+.cabecera-form>p:last-child {
+    margin-top: 12px;
+    color: var(--texto-sec);
+    font-size: 14px;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.campo>span {
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.campo b {
+    color: var(--acento);
+}
+
+.campo input,
+.campo select,
+.campo textarea,
+.form-estado-rapido select {
+    width: 100%;
+    padding: 12px 13px;
+    background: var(--campo);
+    border: 1px solid var(--borde-fuerte);
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+}
+
+.campo input::placeholder,
+.campo textarea::placeholder {
+    color: var(--texto-sec);
+}
+
+.campo textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus,
+.form-estado-rapido select:focus {
+    border-color: var(--acento);
+    outline: 2px solid var(--acento);
+}
+
+/* El selector de estado va en línea con su botón: más compacto */
+.form-estado-rapido select {
+    width: auto;
+    padding: 8px 12px;
+}
+
+.form-extras {
+    margin-top: 28px;
+}
+
+.caja-subida {
+    height: 100%;
+    min-height: 146px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    background: var(--fondo);
+    border: 1px dashed var(--acento);
+    border-radius: 12px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.caja-subida:hover {
+    background: var(--campo);
+}
+
+.caja-subida .mas {
+    font-family: var(--fuente-titulo);
+    font-size: 35px;
+    line-height: 1;
+    color: var(--acento);
+}
+
+.caja-subida small {
+    color: var(--texto-sec);
+    font-size: 10px;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.form-acciones {
+    margin-top: 30px;
+    padding-top: 26px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    border-top: 1px solid var(--borde-fuerte);
+}
+
+/* ---------- Botones ---------- */
+.btn {
+    min-width: 116px;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+/* Bootstrap quita el contorno de foco */
+.btn:focus-visible {
+    outline: 3px solid var(--acento);
+    outline-offset: 2px;
+}
+
+/* Botones de la cabecera: misma altura que el buscador */
+.btn-cabecera {
+    height: 42px;
+    min-width: 0;
+    padding: 0 16px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+/* Colores de cada estado con las variables de Bootstrap */
+.btn-primario {
+    --bs-btn-color: var(--sobre-acento);
+    --bs-btn-bg: var(--acento);
+    --bs-btn-border-color: var(--acento);
+    --bs-btn-hover-color: var(--sobre-acento);
+    --bs-btn-hover-bg: var(--acento-hover);
+    --bs-btn-hover-border-color: var(--acento-hover);
+    --bs-btn-active-color: var(--sobre-acento);
+    --bs-btn-active-bg: var(--acento-hover);
+    --bs-btn-active-border-color: var(--acento-hover);
+}
+
+.btn-secundario {
+    --bs-btn-color: var(--acento);
+    --bs-btn-bg: transparent;
+    --bs-btn-border-color: var(--acento);
+    --bs-btn-hover-color: var(--acento);
+    --bs-btn-hover-bg: var(--fondo);
+    --bs-btn-hover-border-color: var(--acento);
+    --bs-btn-active-color: var(--acento);
+    --bs-btn-active-bg: var(--fondo);
+    --bs-btn-active-border-color: var(--acento);
+}
+
+.btn-peligro {
+    --bs-btn-color: var(--blanco);
+    --bs-btn-bg: var(--peligro);
+    --bs-btn-border-color: var(--peligro);
+    --bs-btn-hover-color: var(--blanco);
+    --bs-btn-hover-bg: var(--peligro-hover);
+    --bs-btn-hover-border-color: var(--peligro-hover);
+    --bs-btn-active-color: var(--blanco);
+    --bs-btn-active-bg: var(--peligro-hover);
+    --bs-btn-active-border-color: var(--peligro-hover);
+}
+
+/* ---------- Alertas ---------- */
+/* Alertas: misma forma, cambia el color */
+.alerta-exito,
+.alerta-error {
+    margin-bottom: 20px;
+    border-left: 4px solid var(--exito);
+    background: var(--exito-fondo);
+}
+
+.alerta-error {
+    border-left-color: var(--peligro);
+    background: var(--peligro-fondo);
+}
+
+.alerta-exito p,
+.alerta-error p {
+    font-size: 14px;
+}

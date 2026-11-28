@@ -1,0 +1,23 @@
+/* Tema oscuro: se activa con data-tema="oscuro" en <html> (interfaz.js) */
+
+:root[data-tema="oscuro"] {
+    --fondo: #2A2420;
+    --tarjeta: #352E29;
+    --texto: #F5F0E6;
+    --texto-sec: #B8AEA4;
+    --acento: #C98F74;
+    --acento-hover: #D9A28A;
+    --borde: rgba(245, 240, 230, 0.16);
+    --borde-fuerte: rgba(245, 240, 230, 0.35);
+    --campo: #241F1B;
+    --sombra: 0 2px 10px rgba(0, 0, 0, 0.35);
+    --sobre-acento: #2A2420;
+    --pestana-activa: var(--campo);
+    --pestana-sombra: 0 1px 4px rgba(0, 0, 0, 0.3);
+    --logo-tinta: #F4EDE1;
+    --logo-acento: #D9774F;
+}
+
+:root[data-tema="oscuro"] .marca-icono {
+    background: var(--tarjeta);
+}
