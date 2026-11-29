@@ -88,7 +88,7 @@ require_once __DIR__ . "/includes/header.php";
                                     $rutaRelativaPortada = "assets/media/img/portadas/" . $libro["portada"];
                                     $tieneImagen = ($libro["portada"] !== "" && is_file(__DIR__ . "/" . $rutaRelativaPortada));
                                     ?>
-                                    <a href="detalle.php?id=<?= (int) $libro["id_libro"] ?>" class="libro" aria-label="Ver detalle de <?= escapar($libro["titulo"]) ?>">
+                                    <a href="detalle.php?id=<?= (int) $libro["id_libro"] ?>" class="libro" data-autor="<?= escapar($libro["autor"]) ?>" aria-label="Ver detalle de <?= escapar($libro["titulo"]) ?>">
                                         <div class="portada">
                                             <?php if ($tieneImagen): ?>
                                                 <img src="<?= escapar($rutaRelativaPortada) ?>" alt="Portada de <?= escapar($libro["titulo"]) ?>">
@@ -102,6 +102,11 @@ require_once __DIR__ . "/includes/header.php";
                             </div>
                         </section>
                     <?php endforeach; ?>
+                </div>
+
+                <!-- Lo muestra club.js cuando el buscador en vivo no encuentra nada -->
+                <div class="caja-resumen d-none" id="sin-resultados">
+                    <p>No hemos encontrado ningún libro que coincida con tu búsqueda.</p>
                 </div>
             <?php endif; ?>
         </section>
