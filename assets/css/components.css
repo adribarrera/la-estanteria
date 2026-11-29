@@ -151,7 +151,7 @@
     gap: 36px;
 }
 
-.barra-enlaces a {
+.barra-enlaces .navbar-nav a {
     position: relative;
     padding: 16px 0 12px;
     color: var(--texto);
@@ -161,7 +161,7 @@
 }
 
 /* Subrayado de la pestaña activa */
-.barra-enlaces a::after {
+.barra-enlaces .navbar-nav a::after {
     content: "";
     position: absolute;
     left: 0;
@@ -170,12 +170,12 @@
     height: 3px;
 }
 
-.barra-enlaces a:hover::after,
-.barra-enlaces a.activo::after {
+.barra-enlaces .navbar-nav a:hover::after,
+.barra-enlaces .navbar-nav a.activo::after {
     background: var(--acento);
 }
 
-.barra-enlaces a.activo {
+.barra-enlaces .navbar-nav a.activo {
     color: var(--acento);
 }
 
@@ -543,6 +543,12 @@
     gap: 7px;
     font-size: 13px;
     white-space: nowrap;
+}
+
+/* En la barra de enlaces el botón es algo más bajo para que no toque los bordes */
+.barra-enlaces .btn-cabecera {
+    height: 34px;
+    margin: 8px 0;
 }
 
 /* Colores de cada estado con las variables de Bootstrap */
