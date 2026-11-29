@@ -267,23 +267,27 @@ require_once __DIR__ . "/includes/header.php";
                         </dl>
                     </div>
 
-                    <?php if ($usuarioLogueado !== null): ?>
-                        <!-- Acciones de gestión del libro -->
-                        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mt-3">
-                            <!-- Formulario para actualizar el estado -->
-                            <form action="detalle.php?id=<?= $idLibro ?>" method="post" class="form-estado-rapido d-flex align-items-center gap-2">
-                                <input type="hidden" name="accion" value="actualizar_estado">
-                                <label class="visually-hidden" for="select-estado">Cambiar estado de lectura</label>
-                                <select name="estado" id="select-estado">
-                                    <?php foreach ($estadosValidos as $clave => $etiqueta): ?>
-                                        <option value="<?= escapar($clave) ?>" <?= $libro["estado"] === $clave ? "selected" : "" ?>>
-                                            <?= escapar($etiqueta) ?>
-                                        </option>
-                                    <?php endforeach; ?>
-                                </select>
-                                <button type="submit" class="btn btn-secundario">Guardar estado</button>
-                            </form>
+                    <!-- Acciones del libro. club.js mete el botón de favoritos en .acciones-lectura -->
+                    <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mt-3">
+                        <div class="acciones-lectura d-flex flex-wrap align-items-center gap-2">
+                            <?php if ($usuarioLogueado !== null): ?>
+                                <!-- Formulario para actualizar el estado -->
+                                <form action="detalle.php?id=<?= $idLibro ?>" method="post" class="form-estado-rapido d-flex align-items-center gap-2">
+                                    <input type="hidden" name="accion" value="actualizar_estado">
+                                    <label class="visually-hidden" for="select-estado">Cambiar estado de lectura</label>
+                                    <select name="estado" id="select-estado" class="form-select">
+                                        <?php foreach ($estadosValidos as $clave => $etiqueta): ?>
+                                            <option value="<?= escapar($clave) ?>" <?= $libro["estado"] === $clave ? "selected" : "" ?>>
+                                                <?= escapar($etiqueta) ?>
+                                            </option>
+                                        <?php endforeach; ?>
+                                    </select>
+                                    <button type="submit" class="btn btn-secundario">Guardar estado</button>
+                                </form>
+                            <?php endif; ?>
+                        </div>
 
+                        <?php if ($usuarioLogueado !== null): ?>
                             <!-- Enlace a edición completa y formulario para borrar -->
                             <div class="d-flex align-items-center gap-2">
                                 <a href="formulario.php?id=<?= $idLibro ?>" class="btn btn-secundario">Editar libro</a>
@@ -292,8 +296,8 @@ require_once __DIR__ . "/includes/header.php";
                                     <button type="submit" class="btn btn-peligro">Eliminar libro</button>
                                 </form>
                             </div>
-                        </div>
-                    <?php endif; ?>
+                        <?php endif; ?>
+                    </div>
                 </div>
             </div>
         </section>
