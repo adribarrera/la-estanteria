@@ -609,3 +609,29 @@
 .alerta-error p {
     font-size: 14px;
 }
+
+/* ---------- Errores de validación (los crea validaciones.js) ---------- */
+/* Texto de error bajo el campo */
+.mensaje-error {
+    color: var(--error-texto);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Campo con error: borde rojo, también al enfocarlo */
+.campo .invalido,
+.campo .invalido:focus {
+    border-color: var(--error-texto);
+    outline-color: var(--error-texto);
+}
+
+/* Resumen arriba del formulario, con el mismo aspecto que .alerta-error */
+.resumen-formulario {
+    margin-bottom: 20px;
+    padding: 12px 16px;
+    border-left: 4px solid var(--peligro);
+    background: var(--peligro-fondo);
+    color: var(--error-texto);
+    font-size: 14px;
+    font-weight: 600;
+}
