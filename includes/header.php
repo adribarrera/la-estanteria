@@ -91,6 +91,7 @@ $busquedaActual = $_GET["q"] ?? "";
                     <a href="index.php" <?= $paginaActiva === 'catalogo' ? 'class="activo" aria-current="page"' : '' ?>>Catálogo</a>
                     <a href="index.php#resenas-destacadas">Reseñas recientes</a>
                     <a href="formulario.php" <?= $paginaActiva === 'formulario' ? 'class="activo" aria-current="page"' : '' ?>>Añadir libro</a>
+                    <a href="sobre-nosotros.php" <?= $paginaActiva === 'sobre-nosotros' ? 'class="activo" aria-current="page"' : '' ?>>Sobre nosotros</a>
                 </div>
             </div>
         </nav>
