@@ -171,7 +171,6 @@
 /* ---------- Móvil pequeño (menos de 576px) ---------- */
 @media (max-width: 575.98px) {
     .rejilla-libros {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 24px 14px;
+        gap: 14px;
     }
 }

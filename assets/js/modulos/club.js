@@ -1,3 +1,5 @@
+import { Slider } from "./slider.js";
+
 /**
  * Clase LectorClub que guarda los datos del lector. 
  */
@@ -252,6 +254,9 @@ function activarBuscador() {
                 tarjeta.style.display = "none";
             }
         });
+
+        // Han cambiado los libros de cada fila asi que recolocamos las flechas del slider
+        Slider.actualizarTodos();
     });
 
     // En el catálogo, Intro no envía el formulario (ya filtramos en vivo).
