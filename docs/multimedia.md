@@ -8,26 +8,56 @@ Todas las portadas las he montado en GIMP a partir de una plantilla propia: una 
 
 | Archivo | Fuente | Autor de la foto | Licencia | Herramienta |
 |---|---|---|---|---|
-| `img/dune_portada.webp` | Pexels | No se anotó al descargarla (ver nota) | Licencia Pexels | GIMP |
-| `img/nombre_viento_portada.webp` | [Pexels](https://www.pexels.com/photo/8757601/) | Mohammed Yousif | Licencia Pexels | GIMP |
-| `img/don_quijote_portada.webp` | [Pexels](https://www.pexels.com/photo/6007183/) | Huys Photography | Licencia Pexels | GIMP |
-| `img/frankenstein_portada.webp` | [Pexels](https://www.pexels.com/photo/12889586/) | anish | Licencia Pexels | GIMP |
-| `img/orgullo_prejuicio_portada.webp` | [Pexels](https://www.pexels.com/photo/20792102/) | Maurits Bausenhart | Licencia Pexels | GIMP |
-| `img/1984_portada.webp` | [Pexels](https://www.pexels.com/photo/2035214/) | Fotios Photos | Licencia Pexels | GIMP |
-| `img/cien_anos_soledad_portada.webp` | [Pexels](https://www.pexels.com/photo/34279818/) | soubhik96 | Licencia Pexels | GIMP |
-| `img/el_hobbit_portada.webp` | [Pexels](https://www.pexels.com/photo/39041200/) | eduraw | Licencia Pexels | GIMP |
-| `img/dracula_portada.webp` | [Pexels](https://www.pexels.com/photo/5771257/) | Danut Chirtes | Licencia Pexels | GIMP |
-| `img/principito_portada.webp` | [Pexels](https://www.pexels.com/photo/40191130/) | Primitive Spaces (foto de un mural) | Licencia Pexels | GIMP |
-| `img/estudio_escarlata_portada.webp` | [Pexels](https://www.pexels.com/photo/14510637/) | Knight Bits | Licencia Pexels | GIMP |
-| `img/sombra_viento_portada.webp` | [Pexels](https://www.pexels.com/photo/18286195/) | clarabdiab | Licencia Pexels | GIMP |
-| `img/fahrenheit_451_portada.webp` | [Pexels](https://www.pexels.com/photo/5711834/) | Anna Shvets | Licencia Pexels | GIMP |
-| `img/dorian_gray_portada.webp` | [Pexels](https://www.pexels.com/photo/7127838/) | Jose Melo | Licencia Pexels | GIMP |
-| `img/isla_tesoro_portada.webp` | [Pexels](https://www.pexels.com/photo/9384584/) | Leticia Azevedo | Licencia Pexels | GIMP |
-| `img/rimas_leyendas_portada.webp` | [Pexels](https://www.pexels.com/photo/27773645/) | seymasungr | Licencia Pexels | GIMP |
+| `img/portadas/dune_portada.webp` | Pexels | No se anotó al descargarla (ver nota) | Licencia Pexels | GIMP |
+| `img/portadas/nombre_viento_portada.webp` | [Pexels](https://www.pexels.com/photo/8757601/) | Mohammed Yousif | Licencia Pexels | GIMP |
+| `img/portadas/don_quijote_portada.webp` | [Pexels](https://www.pexels.com/photo/6007183/) | Huys Photography | Licencia Pexels | GIMP |
+| `img/portadas/frankenstein_portada.webp` | [Pexels](https://www.pexels.com/photo/12889586/) | anish | Licencia Pexels | GIMP |
+| `img/portadas/orgullo_prejuicio_portada.webp` | [Pexels](https://www.pexels.com/photo/20792102/) | Maurits Bausenhart | Licencia Pexels | GIMP |
+| `img/portadas/1984_portada.webp` | [Pexels](https://www.pexels.com/photo/2035214/) | Fotios Photos | Licencia Pexels | GIMP |
+| `img/portadas/cien_anos_soledad_portada.webp` | [Pexels](https://www.pexels.com/photo/34279818/) | soubhik96 | Licencia Pexels | GIMP |
+| `img/portadas/el_hobbit_portada.webp` | [Pexels](https://www.pexels.com/photo/39041200/) | eduraw | Licencia Pexels | GIMP |
+| `img/portadas/dracula_portada.webp` | [Pexels](https://www.pexels.com/photo/5771257/) | Danut Chirtes | Licencia Pexels | GIMP |
+| `img/portadas/principito_portada.webp` | [Pexels](https://www.pexels.com/photo/40191130/) | Primitive Spaces (foto de un mural) | Licencia Pexels | GIMP |
+| `img/portadas/estudio_escarlata_portada.webp` | [Pexels](https://www.pexels.com/photo/14510637/) | Knight Bits | Licencia Pexels | GIMP |
+| `img/portadas/sombra_viento_portada.webp` | [Pexels](https://www.pexels.com/photo/18286195/) | clarabdiab | Licencia Pexels | GIMP |
+| `img/portadas/fahrenheit_451_portada.webp` | [Pexels](https://www.pexels.com/photo/5711834/) | Anna Shvets | Licencia Pexels | GIMP |
+| `img/portadas/dorian_gray_portada.webp` | [Pexels](https://www.pexels.com/photo/7127838/) | Jose Melo | Licencia Pexels | GIMP |
+| `img/portadas/isla_tesoro_portada.webp` | [Pexels](https://www.pexels.com/photo/9384584/) | Leticia Azevedo | Licencia Pexels | GIMP |
+| `img/portadas/rimas_leyendas_portada.webp` | [Pexels](https://www.pexels.com/photo/27773645/) | seymasungr | Licencia Pexels | GIMP |
+| `img/portadas/resplandor_portada.webp` | [Pexels](https://www.pexels.com/photo/27263723/) | Adrien Olichon | Licencia Pexels | GIMP |
+| `img/portadas/it_portada.webp` | [Pexels](https://www.pexels.com/photo/6484370/) | Floriana Vaccaro | Licencia Pexels | GIMP |
+| `img/portadas/carrie_portada.webp` | [Pexels](https://www.pexels.com/photo/39451569/) | Maryia Siutsova | Licencia Pexels | GIMP |
+| `img/portadas/exorcista_portada.webp` | [Pexels](https://www.pexels.com/photo/11507041/) | Adrian Schmidt | Licencia Pexels | GIMP |
+| `img/portadas/llamada_cthulhu_portada.webp` | [Pexels](https://www.pexels.com/photo/12842425/) | Lexi Lauwers | Licencia Pexels | GIMP |
+| `img/portadas/jekyll_hyde_portada.webp` | [Pexels](https://www.pexels.com/photo/40062020/) | Daniel S. Richard | Licencia Pexels | GIMP |
+| `img/portadas/otra_vuelta_tuerca_portada.webp` | [Pexels](https://www.pexels.com/photo/36938779/) | Niki Clark | Licencia Pexels | GIMP |
+| `img/portadas/semilla_diablo_portada.webp` | [Pexels](https://www.pexels.com/photo/31474538/) | Mariya Klyachko | Licencia Pexels | GIMP |
+| `img/portadas/viaje_centro_tierra_portada.webp` | [Pexels](https://www.pexels.com/photo/27245741/) | Tomas Malik | Licencia Pexels | GIMP |
+| `img/portadas/veinte_mil_leguas_portada.webp` | [Pexels](https://www.pexels.com/photo/12621842/) | Francesco Ungaro | Licencia Pexels | GIMP |
+| `img/portadas/vuelta_mundo_ochenta_dias_portada.webp` | [Pexels](https://www.pexels.com/photo/35506442/) | Clio's Eye | Licencia Pexels | GIMP |
+| `img/portadas/tres_mosqueteros_portada.webp` | [Pexels](https://www.pexels.com/photo/6539046/) | Tima Miroshnichenko | Licencia Pexels | GIMP |
+| `img/portadas/conde_montecristo_portada.webp` | [Pexels](https://www.pexels.com/photo/11730348/) | nastikbelaya | Licencia Pexels | GIMP |
+| `img/portadas/robinson_crusoe_portada.webp` | [Pexels](https://www.pexels.com/photo/38755465/) | Petra Nesti | Licencia Pexels | GIMP |
+| `img/portadas/viajes_gulliver_portada.webp` | [Pexels](https://www.pexels.com/photo/32545501/) | Aleksandar Rasic | Licencia Pexels | GIMP |
+| `img/portadas/ultimo_mohicano_portada.webp` | [Pexels](https://www.pexels.com/photo/38450161/) | Tanita Lupa | Licencia Pexels | GIMP |
+| `img/portadas/minas_rey_salomon_portada.webp` | [Pexels](https://www.pexels.com/photo/37695994/) | Dorota Semla | Licencia Pexels | GIMP |
+| `img/portadas/orient_express_portada.webp` | [Pexels](https://www.pexels.com/photo/16489595/) | Lukas Kosc | Licencia Pexels | GIMP |
+| `img/portadas/no_quedo_ninguno_portada.webp` | [Pexels](https://www.pexels.com/photo/8958610/) | Julia Volk | Licencia Pexels | GIMP |
+| `img/portadas/roger_ackroyd_portada.webp` | [Pexels](https://www.pexels.com/photo/27525021/) | 27 1 (nombre de usuario en Pexels) | Licencia Pexels | GIMP |
+| `img/portadas/sabueso_baskerville_portada.webp` | [Pexels](https://www.pexels.com/photo/14845824/) | Musa Tugrul Karatas | Licencia Pexels | GIMP |
+| `img/portadas/crimenes_calle_morgue_portada.webp` | [Pexels](https://www.pexels.com/photo/30062485/) | Celine | Licencia Pexels | GIMP |
+| `img/portadas/halcon_maltes_portada.webp` | [Pexels](https://www.pexels.com/photo/19124867/) | Ozge Alpaslan | Licencia Pexels | GIMP |
+| `img/portadas/rebeca_portada.webp` | [Pexels](https://www.pexels.com/photo/19065452/) | Gizem Celebi | Licencia Pexels | GIMP |
+| `img/portadas/nombre_rosa_portada.webp` | [Pexels](https://www.pexels.com/photo/33352856/) | Antonio Mena | Licencia Pexels | GIMP |
+| `img/portadas/jane_eyre_portada.webp` | [Pexels](https://www.pexels.com/photo/33965641/) | Fidan Nazim Qizi | Licencia Pexels | GIMP |
+| `img/portadas/cumbres_borrascosas_portada.webp` | [Pexels](https://www.pexels.com/photo/9868437/) | Lan Yao | Licencia Pexels | GIMP |
+| `img/portadas/amor_tiempos_colera_portada.webp` | [Pexels](https://www.pexels.com/photo/26665108/) | vinixhc | Licencia Pexels | GIMP |
+| `img/portadas/romancero_gitano_portada.webp` | [Pexels](https://www.pexels.com/photo/30210034/) | introspectivedsgn | Licencia Pexels | GIMP |
+| `img/portadas/campos_castilla_portada.webp` | [Pexels](https://www.pexels.com/photo/32510392/) | skylake | Licencia Pexels | GIMP |
 
-Los autores de las fotos se han sacado de la página o del nombre de archivo que da Pexels al descargar. En la foto de Dune no se guardó el autor; como la Licencia Pexels no obliga a citarlo, se puede usar igualmente.
+Los autores de las fotos se han sacado de la página o del nombre de archivo que da Pexels al descargar. Las 30 portadas añadidas para ampliar el catálogo (#20) se han montado sobre la misma plantilla, partiendo de `dracula.xcf`: se cambia la foto y se escriben el título y el autor con la misma tipografía; si el título no cabe, se reduce el tamaño de la letra o se parte en dos líneas. En la foto de Dune no se guardó el autor; como la Licencia Pexels no obliga a citarlo, se puede usar igualmente.
 
-Las portadas no copian las de ninguna editorial: son diseños nuestros hechos con fotos libres. La de El Principito usa la foto de un mural pintado en la calle, no una ilustración del libro.
+Las portadas no copian las de ninguna editorial: son diseños nuestros hechos con fotos libres. La de El Principito usa la foto de un mural pintado en la calle, no una ilustración del libro. En la foto de Jane Eyre aparecía la cubierta de una edición de la novela, así que se recortó para dejar solo la ventana y la vela.
 
 ## Audio
 
