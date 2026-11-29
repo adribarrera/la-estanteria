@@ -1,14 +1,68 @@
+-- La Estantería: estructura de la base de datos y datos de prueba
+
+CREATE DATABASE IF NOT EXISTS la_estanteria CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
 USE la_estanteria;
+
+DROP TABLE IF EXISTS resenas;
+DROP TABLE IF EXISTS libros;
+DROP TABLE IF EXISTS usuarios;
+
+CREATE TABLE usuarios (
+    id_usuario INT AUTO_INCREMENT PRIMARY KEY,
+    nombre_completo VARCHAR(120) NOT NULL,
+    nombre_usuario VARCHAR(50) NOT NULL UNIQUE,
+    email VARCHAR(150) NOT NULL UNIQUE,
+    password_hash VARCHAR(255) NOT NULL,
+    fecha_registro DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE libros (
+    id_libro INT AUTO_INCREMENT PRIMARY KEY,
+    titulo VARCHAR(150) NOT NULL,
+    autor VARCHAR(100) NOT NULL,
+    genero ENUM(
+        'Ciencia ficción',
+        'Fantasía',
+        'Clásico',
+        'Terror',
+        'Misterio',
+        'Romance',
+        'Aventura',
+        'Poesía'
+    ) NOT NULL,
+    anio_publicacion INT NOT NULL,
+    estado ENUM('pendiente', 'leyendo', 'leido') NOT NULL DEFAULT 'pendiente',
+    sinopsis TEXT NOT NULL,
+    portada VARCHAR(255) NOT NULL DEFAULT 'default_portada.webp',
+    audio VARCHAR(255) DEFAULT NULL,
+    fecha_registro DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE resenas (
+    id_resena INT AUTO_INCREMENT PRIMARY KEY,
+    id_libro INT NOT NULL,
+    id_usuario INT NOT NULL,
+    puntuacion TINYINT NOT NULL CHECK (puntuacion BETWEEN 1 AND 5),
+    comentario TEXT NOT NULL,
+    fecha_creacion DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    CONSTRAINT fk_resenas_libro
+        FOREIGN KEY (id_libro) REFERENCES libros(id_libro)
+        ON DELETE CASCADE,
+    CONSTRAINT fk_resenas_usuario
+        FOREIGN KEY (id_usuario) REFERENCES usuarios(id_usuario)
+        ON DELETE CASCADE
+) ENGINE=InnoDB;
 
 -- INSERCIÓN DE USUARIOS DE PRUEBA (contraseña para todos: 123456)
 INSERT INTO usuarios (nombre_completo, nombre_usuario, email, password_hash) VALUES
-('Elena Gómez', 'elena_g', 'elena@laestanteria.es', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi'),
-('Marcos Ruiz', 'marcos_r', 'marcos@laestanteria.es', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi'),
-('Lucía Pérez', 'lucia_p', 'lucia@laestanteria.es', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi'),
-('Andrés Martín', 'andres_m', 'andres@laestanteria.es', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi'),
-('Carmen Vega', 'carmen_v', 'carmen@laestanteria.es', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi'),
-('Javier López', 'javier_l', 'javier@laestanteria.es', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi'),
-('Sara Torres', 'sara_t', 'sara@laestanteria.es', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi');
+('Elena Gómez', 'elena_g', 'elena@laestanteria.es', '$2y$10$4MWD89h2S8GxTnwpp7VMq.47LCb2YZ7KLj/NslCtJ8/r1pAZp9pFG'),
+('Marcos Ruiz', 'marcos_r', 'marcos@laestanteria.es', '$2y$10$4MWD89h2S8GxTnwpp7VMq.47LCb2YZ7KLj/NslCtJ8/r1pAZp9pFG'),
+('Lucía Pérez', 'lucia_p', 'lucia@laestanteria.es', '$2y$10$4MWD89h2S8GxTnwpp7VMq.47LCb2YZ7KLj/NslCtJ8/r1pAZp9pFG'),
+('Andrés Martín', 'andres_m', 'andres@laestanteria.es', '$2y$10$4MWD89h2S8GxTnwpp7VMq.47LCb2YZ7KLj/NslCtJ8/r1pAZp9pFG'),
+('Carmen Vega', 'carmen_v', 'carmen@laestanteria.es', '$2y$10$4MWD89h2S8GxTnwpp7VMq.47LCb2YZ7KLj/NslCtJ8/r1pAZp9pFG'),
+('Javier López', 'javier_l', 'javier@laestanteria.es', '$2y$10$4MWD89h2S8GxTnwpp7VMq.47LCb2YZ7KLj/NslCtJ8/r1pAZp9pFG'),
+('Sara Torres', 'sara_t', 'sara@laestanteria.es', '$2y$10$4MWD89h2S8GxTnwpp7VMq.47LCb2YZ7KLj/NslCtJ8/r1pAZp9pFG');
 
 -- INSERCIÓN DE LIBROS (con audiolibros vinculados en Frankenstein y Orgullo y prejuicio)
 INSERT INTO libros (titulo, autor, genero, anio_publicacion, estado, sinopsis, portada, audio) VALUES
