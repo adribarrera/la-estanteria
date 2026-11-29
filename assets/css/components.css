@@ -193,20 +193,6 @@
     font-size: 13px;
 }
 
-.pie nav {
-    display: flex;
-    gap: 24px;
-}
-
-.pie a {
-    color: var(--pie-texto);
-    text-underline-offset: 3px;
-}
-
-.pie a:hover {
-    color: var(--blanco);
-}
-
 /* ---------- Títulos ---------- */
 .encabezado-seccion {
     display: flex;
