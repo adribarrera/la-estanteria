@@ -53,7 +53,7 @@
     }
 
     /* Subrayado solo bajo el texto */
-    .barra-enlaces a {
+    .barra-enlaces .navbar-nav a {
         align-self: flex-start;
         padding: 12px 0;
     }

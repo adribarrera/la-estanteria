@@ -8,6 +8,7 @@
     --texto-sec: #8A7F76;
     --acento: #B57F65;
     --acento-hover: #9C6850;
+    --acento-suave: rgba(181, 127, 101, 0.12);
     --borde: rgba(90, 78, 71, 0.18);
     --borde-fuerte: rgba(90, 78, 71, 0.35);
     --campo: #FFFFFF;
@@ -24,6 +25,7 @@
     --exito: #2E7D32;
     --exito-fondo: rgba(46, 125, 50, 0.1);
     --peligro-fondo: rgba(198, 40, 40, 0.1);
+    --error-texto: #C62828;
     --pie-fondo: #8A7F76;
     --pie-texto: #FAF8F2;
     --blanco: #FFFFFF;
@@ -57,7 +59,10 @@ h3 {
     font-size: 1.17em;
 }
 
+/* Columna flex para que el pie quede siempre abajo aunque haya poco contenido */
 body {
+    display: flex;
+    flex-direction: column;
     min-width: 320px;
     min-height: 100vh;
     background: var(--fondo);
