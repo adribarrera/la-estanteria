@@ -204,8 +204,8 @@ function prepararBotonFavorito(lector) {
         button.textContent = "Añadir a favoritos";
     }
 
-    // Insertamos el botón al final de la ficha del libro.
-    infoLibro.appendChild(button);
+    // Insertamos el botón junto al estado de lectura.
+    infoLibro.querySelector('.acciones-lectura').appendChild(button);
 
     // Al hacer clic, añadimos o quitamos el libro de favoritos.
     button.addEventListener('click', function () {

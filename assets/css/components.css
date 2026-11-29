@@ -440,7 +440,7 @@
 .form-estado-rapido select {
     width: 100%;
     padding: 12px 13px;
-    background: var(--campo);
+    background-color: var(--campo);
     border: 1px solid var(--borde-fuerte);
     border-radius: 8px;
     outline: none;
@@ -463,12 +463,14 @@
 .form-estado-rapido select:focus {
     border-color: var(--acento);
     outline: 2px solid var(--acento);
+    box-shadow: none;
 }
 
-/* El selector de estado va en línea con su botón: más compacto */
+/* El selector de estado va en línea con los botones: misma altura que un .btn */
 .form-estado-rapido select {
     width: auto;
-    padding: 8px 12px;
+    padding: 12px 36px 12px 14px;
+    color: var(--texto);
 }
 
 .form-extras {
@@ -570,10 +572,10 @@
     --bs-btn-bg: transparent;
     --bs-btn-border-color: var(--acento);
     --bs-btn-hover-color: var(--acento);
-    --bs-btn-hover-bg: var(--fondo);
+    --bs-btn-hover-bg: var(--acento-suave);
     --bs-btn-hover-border-color: var(--acento);
     --bs-btn-active-color: var(--acento);
-    --bs-btn-active-bg: var(--fondo);
+    --bs-btn-active-bg: var(--acento-suave);
     --bs-btn-active-border-color: var(--acento);
 }
 
