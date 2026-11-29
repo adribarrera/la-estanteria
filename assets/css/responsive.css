@@ -162,10 +162,6 @@
         justify-content: center;
         gap: 20px;
     }
-
-    .pie nav {
-        gap: 18px;
-    }
 }
 
 /* ---------- Móvil pequeño (menos de 576px) ---------- */

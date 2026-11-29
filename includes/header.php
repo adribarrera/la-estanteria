@@ -90,6 +90,7 @@ $busquedaActual = $_GET["q"] ?? "";
                 <div class="navbar-nav">
                     <a href="index.php" <?= $paginaActiva === 'catalogo' ? 'class="activo" aria-current="page"' : '' ?>>Catálogo</a>
                     <a href="index.php#resenas-destacadas">Reseñas recientes</a>
+                    <a href="sobre-nosotros.php" <?= $paginaActiva === 'sobre-nosotros' ? 'class="activo" aria-current="page"' : '' ?>>Sobre nosotros</a>
                 </div>
 
                 <!-- Añadir libro va aparte como botón, a la derecha -->

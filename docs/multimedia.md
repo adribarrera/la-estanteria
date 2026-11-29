@@ -153,7 +153,7 @@ El favicon se enlaza en la cabecera con `<link rel="icon" type="image/svg+xml" h
 
 ## Animación
 
-> **Pendiente de decidir.** El banner se mantiene de momento en el proyecto mientras el equipo decide si se queda como animación del proyecto (el enunciado pide "una animación breve a partir de imágenes fijas") o se sustituye por otra opción más ligera.
+El banner se usa en la página «Sobre nosotros».
 
 | Archivo | Fuente | Autoría | Licencia | Herramienta |
 |---|---|---|---|---|

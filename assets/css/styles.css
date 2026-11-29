@@ -371,3 +371,62 @@ button {
     accent-color: var(--acento);
     cursor: pointer;
 }
+
+/* ---------- Sobre nosotros ---------- */
+.sobre-banner,
+.booktrailer {
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* Banner centrado, sin pasar de su tamaño real (1200 px) */
+.sobre-banner {
+    max-width: 1200px;
+    background: var(--tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    box-shadow: var(--sombra);
+    overflow: hidden;
+}
+
+.sobre-banner img {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+/* Vídeo centrado */
+.booktrailer {
+    max-width: 960px;
+}
+
+.booktrailer video {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    display: block;
+    margin: 0 auto;
+    background: #000;
+    border: 1px solid var(--borde-fuerte);
+    border-radius: 12px;
+    box-shadow: var(--sombra);
+}
+
+.booktrailer figcaption {
+    margin-top: 12px;
+    color: var(--texto-sec);
+    font-size: 13px;
+    text-align: center;
+}
+
+.sobre-tarjeta {
+    height: 100%;
+}
+
+.sobre-tarjeta h3 {
+    margin-bottom: 12px;
+    font-family: var(--fuente-titulo);
+    font-size: 22px;
+    font-weight: 500;
+}
