@@ -68,6 +68,11 @@ if($_SERVER["REQUEST_METHOD"] === "POST") {
             $errores[] = "Todos los campos obligatorios deben estar rellenos";
         }
 
+        // Limitamos el usuario para que quepa en la cabecera
+        if ($nombreUsuario !== "" && (strlen($nombreUsuario) < 3 || strlen($nombreUsuario) > 20)) {
+            $errores[] = "El nombre de usuario debe tener entre 3 y 20 caracteres.";
+        }
+
         // filter_var valida que el texto tenga estructura de correo electrónico
         if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
             $errores[] = "El formato del correo electrónico no es válido.";
@@ -188,7 +193,7 @@ require_once __DIR__ . "/includes/header.php";
 
                         <label class="campo col-md-6">
                             <span>Nombre de usuario <b>*</b></span>
-                            <input type="text" name="reg_usuario" required value="<?= escapar($_POST["reg_usuario"] ?? "") ?>" placeholder="Ej. clara_lectora" autocomplete="username">
+                            <input type="text" name="reg_usuario" required minlength="3" maxlength="20" value="<?= escapar($_POST["reg_usuario"] ?? "") ?>" placeholder="Ej. clara_lectora" autocomplete="username">
                         </label>
 
                         <label class="campo col-12">
