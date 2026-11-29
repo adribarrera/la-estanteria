@@ -57,7 +57,10 @@ h3 {
     font-size: 1.17em;
 }
 
+/* Columna flex para que el pie quede siempre abajo aunque haya poco contenido */
 body {
+    display: flex;
+    flex-direction: column;
     min-width: 320px;
     min-height: 100vh;
     background: var(--fondo);

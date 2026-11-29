@@ -181,6 +181,7 @@
 
 /* ---------- Pie ---------- */
 .pie {
+    margin-top: auto;
     min-height: 102px;
     padding: 32px var(--margen);
     display: flex;
