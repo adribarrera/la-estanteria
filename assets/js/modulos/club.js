@@ -1,3 +1,5 @@
+import { Slider } from "./slider.js";
+
 /**
  * Clase LectorClub que guarda los datos del lector. 
  */
@@ -223,6 +225,15 @@ function prepararBotonFavorito(lector) {
 }
 
 /**
+ * Pasa el texto a minúsculas y le quita las tildes, para que "dracula" encuentre "Drácula".
+ * @param {string} texto - Texto a preparar para comparar.
+ * @returns {string} El texto en minúsculas y sin tildes.
+ */
+function normalizarTexto(texto) {
+    return texto.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+}
+
+/**
  * Activa el buscador del catálogo: filtra las tarjetas mientras el usuario escribe
  * y, en el catálogo, evita que Intro envíe el formulario.
  * @returns {void}
@@ -236,14 +247,15 @@ function activarBuscador() {
 
     // Cada vez que se escribe o borra una letra, filtramos las tarjetas.
     buscador.addEventListener('input', function () {
-        // Lo escrito, sin espacios sobrantes y en minúsculas.
-        const buscado = buscador.value.trim().toLowerCase();
+        // Lo escrito, sin espacios sobrantes, en minúsculas y sin tildes.
+        const buscado = normalizarTexto(buscador.value.trim());
 
         // Recorremos todas las tarjetas del catálogo.
         document.querySelectorAll(".libro").forEach(function (tarjeta) {
-            // Comprobamos si el título (en minúsculas) contiene lo escrito.
+            // Comprobamos si el título o el autor (sin tildes) contienen lo escrito.
             const titulo = tarjeta.querySelector("span").textContent;
-            const mostrar = titulo.toLowerCase().includes(buscado);
+            const autor = tarjeta.getAttribute("data-autor");
+            const mostrar = normalizarTexto(titulo).includes(buscado) || normalizarTexto(autor).includes(buscado);
 
             // Si coincide, la mostramos con su estilo del CSS; si no, la ocultamos.
             if (mostrar) {
@@ -252,6 +264,38 @@ function activarBuscador() {
                 tarjeta.style.display = "none";
             }
         });
+
+        // Ocultamos los generos que se quedan sin ningun libro visible
+        let generosVisibles = 0;
+        document.querySelectorAll(".genero").forEach(function (genero) {
+            // Contamos cuantos libros del genero siguen visibles
+            let visibles = 0;
+            genero.querySelectorAll(".libro").forEach(function (tarjeta) {
+                if (tarjeta.style.display !== "none") {
+                    visibles++;
+                }
+            });
+
+            if (visibles > 0) {
+                genero.style.display = "";
+                generosVisibles++;
+            } else {
+                genero.style.display = "none";
+            }
+        });
+
+        // Si no queda ningun genero visible mostramos el mensaje de sin resultados
+        const sinResultados = document.getElementById("sin-resultados");
+        if (sinResultados) {
+            if (generosVisibles > 0) {
+                sinResultados.classList.add("d-none");
+            } else {
+                sinResultados.classList.remove("d-none");
+            }
+        }
+
+        // Han cambiado los libros de cada fila asi que recolocamos las flechas del slider
+        Slider.actualizarTodos();
     });
 
     // En el catálogo, Intro no envía el formulario (ya filtramos en vivo).

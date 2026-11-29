@@ -136,17 +136,55 @@ button {
     background: var(--borde-fuerte);
 }
 
+/* Fila de portadas que se desplaza en horizontal cuando no caben (las flechas las crea slider.js) */
 .rejilla-libros {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    display: flex;
     gap: 24px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    /* Espacio para que no se corten el contorno de foco ni el efecto al pasar el ratón */
+    margin: -6px;
+    padding: 6px;
+    scroll-padding: 6px;
 }
 
 .libro {
+    flex: 0 0 clamp(150px, 17vw, 230px);
     min-width: 0;
     display: block;
     color: var(--texto);
     text-decoration: none;
+    scroll-snap-align: start;
+}
+
+/* Flechas del slider */
+.slider-controles {
+    flex: none;
+    display: flex;
+    gap: 8px;
+}
+
+.slider-boton {
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--borde-fuerte);
+    border-radius: 50%;
+    background: var(--tarjeta);
+    color: var(--texto);
+    font-size: 20px;
+    line-height: 1;
+    transition: background-color .15s ease, color .15s ease;
+}
+
+.slider-boton:hover:not(:disabled) {
+    background: var(--acento);
+    color: var(--sobre-acento);
+}
+
+.slider-boton:disabled {
+    opacity: .4;
+    cursor: default;
 }
 
 .libro>span {
