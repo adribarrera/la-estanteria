@@ -253,7 +253,40 @@ El JavaScript está organizado en **módulos** (`import` / `export`): cada archi
 
 ### Club: favoritos, última lectura y buscador
 
-<!-- Neira: club.js (clase LectorClub, cookies de favoritos y última lectura, buscador en vivo). -->
+`club.js` guarda lo que la web recuerda de cada lector **sin necesidad de iniciar sesión**: el último libro que ha consultado y sus favoritos. También se encarga del buscador en vivo del catálogo. Las funciones que muestran algo comprueban primero si están en la ficha del libro o en el catálogo y, si no, no hacen nada.
+
+**La clase `LectorClub`** es el objeto propio de la aplicación. Junta los datos del lector y lo que se hace con ellos, en lugar de tenerlos en variables sueltas:
+
+| | Qué es |
+|---|---|
+| `ultimoLibro` | Título del último libro abierto, o `null` |
+| `favoritos` | Array con los títulos marcados, del más antiguo al más reciente |
+| `registrarVisita(titulo)` | Guarda el libro que se está viendo |
+| `toggleFavorito(titulo)` | Si el libro no está en favoritos lo añade y si ya estaba lo quita. Devuelve `true` o `false` según cómo queda |
+
+El objeto se crea una vez por página con lo que había guardado en las cookies, y se pasa como parámetro a las funciones que lo necesitan.
+
+**Cookies.** Como el lector puede no haber iniciado sesión, estos datos van en dos cookies del navegador (`ultimoLibro` y `favoritos`) que duran 30 días:
+
+- `setCookie()` calcula la fecha de caducidad y guarda el valor con `encodeURIComponent()`, para que las tildes, los espacios o el signo `=` de un título no rompan la cookie. Con `path=/` la cookie vale para toda la web.
+- `getCookie()` comprueba que el navegador acepte cookies (`navigator.cookieEnabled`), separa `document.cookie` en cookies sueltas y devuelve el valor descodificado del nombre que se busca.
+- **No son datos sensibles:** solo guardan títulos de libros, que son públicos. Lo que identifica al usuario (la sesión) lo gestiona PHP en el servidor.
+
+**Favoritos.** Se manejan como un array:
+- `toggleFavorito()` usa `indexOf()` para ver si el libro ya está, `push()` para añadirlo y `splice()` para quitarlo. `includes()` decide el texto del botón.
+- Como una cookie solo guarda texto, al guardar se codifica cada título con `map()` y se unen con `join(',')`; al leer, se separan con `split(',')` y se descodifican. Al codificarlos, una coma dentro de un título pasa a ser `%2C` y no se confunde con la que separa un título de otro.
+- El botón de favoritos lo crea JavaScript con `createElement` y lo coloca junto al estado de lectura.
+
+**En el catálogo** se muestran la última lectura y los 5 últimos favoritos, con cada título como enlace a su ficha:
+- Los favoritos se recorren hacia atrás, porque `push()` añade al final y los más recientes son los últimos. `Math.max(0, longitud - 5)` evita un índice negativo si hay menos de 5.
+- Como la cookie solo guarda el título, `crearEnlaceLibro()` busca en el catálogo la tarjeta con ese título y copia su enlace. Si el libro ya no existe, deja el título sin enlace.
+- Todo el texto se escribe con `textContent` y no con `innerHTML`, para que aunque alguien manipule la cookie nunca se interprete como HTML.
+
+**Buscador en vivo.** Filtra los libros que ya están en la página, sin recargar ni pedir nada al servidor:
+1. Con cada letra (evento `input`), el texto pasa por `normalizarTexto()`: lo convierte a minúsculas, separa las tildes con `normalize("NFD")` y las borra con la expresión regular `/[\u0300-\u036f]/g`. Así «dracula» encuentra «Drácula».
+2. Cada tarjeta se muestra u oculta según su título o su autor (atributo `data-autor`, que escribe PHP) contenga lo escrito.
+3. Los géneros que se quedan sin libros se ocultan y, si no queda ninguno, aparece el aviso de sin resultados.
+4. Al final se llama a `Slider.actualizarTodos()`, porque una fila con menos libros puede dejar de necesitar flechas.
 
 ### Slider del catálogo
 
