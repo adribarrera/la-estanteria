@@ -104,6 +104,41 @@ function guardarUltimaLectura(lector) {
 }
 
 /**
+ * Devuelve el bloque del encabezado donde van los datos del lector.
+ * Si todavía no existe, lo crea.
+ * @returns {HTMLElement} El bloque .datos-lector.
+ */
+function obtenerDatosLector() {
+    let bloque = document.querySelector('.datos-lector');
+    if (!bloque) {
+        bloque = document.createElement('div');
+        bloque.classList.add('datos-lector');
+        document.querySelector('.encabezado-seccion').appendChild(bloque);
+    }
+    return bloque;
+}
+
+/**
+ * Crea un enlace a la ficha del libro buscando su tarjeta en el catálogo por el título.
+ * Si el libro no está en el catálogo (por ejemplo, se ha borrado), devuelve el título sin enlace.
+ * @param {string} titulo - Título del libro.
+ * @returns {HTMLElement} Un <a> con el enlace, o un <span> con el título.
+ */
+function crearEnlaceLibro(titulo) {
+    for (const tarjeta of document.querySelectorAll('.libro')) {
+        if (tarjeta.querySelector('span').textContent === titulo) {
+            const enlace = document.createElement('a');
+            enlace.setAttribute('href', tarjeta.getAttribute('href'));
+            enlace.textContent = titulo;
+            return enlace;
+        }
+    }
+    const texto = document.createElement('span');
+    texto.textContent = titulo;
+    return texto;
+}
+
+/**
  * Muestra en el catálogo el aviso "Última lectura consultada: "
  * Solo actúa en el catálogo (index).
  * @param {LectorClub} lector - Instancia del lector actual.
@@ -123,11 +158,48 @@ function mostrarUltimaLectura(lector) {
 
     // Crear un elemento <p> con el último libro consultado.
     const aviso = document.createElement('p');
-    // Le damos el texto con textContent (seguro frente a XSS).
-    aviso.textContent = `Última lectura consultada: ${lector.ultimoLibro}`;
-    // Insertamos el aviso al final del encabezado del catálogo.
-    const encabezado = document.querySelector('.encabezado-seccion');
-    encabezado.appendChild(aviso);
+    // Le damos el texto con textContent (seguro frente a XSS) y detrás el título como enlace.
+    aviso.textContent = 'Última lectura consultada: ';
+    aviso.appendChild(crearEnlaceLibro(lector.ultimoLibro));
+    // Insertamos el aviso en el bloque de datos del lector.
+    obtenerDatosLector().appendChild(aviso);
+}
+
+
+/**
+ * Muestra en el catálogo los 5 últimos libros añadidos a favoritos, con enlace a su ficha.
+ * Solo actúa en el catálogo (index).
+ * @param {LectorClub} lector - Instancia del lector actual.
+ * @returns {void}
+ */
+function mostrarFavoritos(lector) {
+    // Comprobamos que estamos en el catálogo.
+    if (!document.querySelector('.rejilla-libros')) {
+        return;
+    }
+
+    // Si no hay favoritos, no mostramos nada.
+    if (lector.favoritos.length === 0) {
+        return;
+    }
+
+    const aviso = document.createElement('p');
+    aviso.textContent = 'Tus favoritos: ';
+
+    // Los más recientes están al final del array: lo recorremos hacia atrás y paramos en 5.
+    const ultimo = lector.favoritos.length - 1;
+    const inicio = Math.max(0, lector.favoritos.length - 5);
+    for (let i = ultimo; i >= inicio; i--) {
+        // A partir del segundo título ponemos una coma delante
+        if (i < ultimo) {
+            const coma = document.createElement('span');
+            coma.textContent = ', ';
+            aviso.appendChild(coma);
+        }
+        aviso.appendChild(crearEnlaceLibro(lector.favoritos[i]));
+    }
+
+    obtenerDatosLector().appendChild(aviso);
 }
 
 /**
@@ -289,6 +361,7 @@ export function iniciarClub() {
     // Activamos cada funcionalidad (cada una comprueba si está en su página).
     guardarUltimaLectura(lector);
     mostrarUltimaLectura(lector);
+    mostrarFavoritos(lector);
     prepararBotonFavorito(lector);
     activarBuscador();
 }
