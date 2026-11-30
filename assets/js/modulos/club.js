@@ -247,7 +247,7 @@ function prepararBotonFavorito(lector) {
         }
 
         // Guardamos la lista en una cookie, con los títulos unidos por comas.
-        setCookie('favoritos', lector.favoritos.join(','), 30);
+        setCookie('favoritos', lector.favoritos.map((titulo) => encodeURIComponent(titulo)).join(','), 30);
     });
 }
 
@@ -350,7 +350,8 @@ export function iniciarClub() {
     let favoritos;
 
     if (favoritosCookie) {
-        favoritos = favoritosCookie.split(',');
+        // Cada título va codificado para que una coma dentro del título no lo parta en dos
+        favoritos = favoritosCookie.split(',').map((titulo) => decodeURIComponent(titulo));
     } else {
         favoritos = [];
     }
