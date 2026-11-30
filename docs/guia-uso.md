@@ -130,7 +130,7 @@ El estado es común para todo el club: lo ven así todos los usuarios.
 
 > **Atención:** una vez confirmado, no se puede deshacer.
 
-El botón **Eliminar libro** es el rojo de la ficha, junto a **Editar libro** (se ve en la captura del apartado 7).
+![Confirmación antes de eliminar un libro](img/guia/11-eliminar-libro.webp)
 
 ## 10. Marcar favoritos
 
