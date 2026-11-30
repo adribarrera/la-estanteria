@@ -151,7 +151,7 @@
     gap: 36px;
 }
 
-.barra-enlaces a {
+.barra-enlaces .navbar-nav a {
     position: relative;
     padding: 16px 0 12px;
     color: var(--texto);
@@ -161,7 +161,7 @@
 }
 
 /* Subrayado de la pestaña activa */
-.barra-enlaces a::after {
+.barra-enlaces .navbar-nav a::after {
     content: "";
     position: absolute;
     left: 0;
@@ -170,17 +170,18 @@
     height: 3px;
 }
 
-.barra-enlaces a:hover::after,
-.barra-enlaces a.activo::after {
+.barra-enlaces .navbar-nav a:hover::after,
+.barra-enlaces .navbar-nav a.activo::after {
     background: var(--acento);
 }
 
-.barra-enlaces a.activo {
+.barra-enlaces .navbar-nav a.activo {
     color: var(--acento);
 }
 
 /* ---------- Pie ---------- */
 .pie {
+    margin-top: auto;
     min-height: 102px;
     padding: 32px var(--margen);
     display: flex;
@@ -191,20 +192,6 @@
     border-top: 1px solid var(--borde-fuerte);
     color: var(--pie-texto);
     font-size: 13px;
-}
-
-.pie nav {
-    display: flex;
-    gap: 24px;
-}
-
-.pie a {
-    color: var(--pie-texto);
-    text-underline-offset: 3px;
-}
-
-.pie a:hover {
-    color: var(--blanco);
 }
 
 /* ---------- Títulos ---------- */
@@ -439,7 +426,7 @@
 .form-estado-rapido select {
     width: 100%;
     padding: 12px 13px;
-    background: var(--campo);
+    background-color: var(--campo);
     border: 1px solid var(--borde-fuerte);
     border-radius: 8px;
     outline: none;
@@ -462,12 +449,14 @@
 .form-estado-rapido select:focus {
     border-color: var(--acento);
     outline: 2px solid var(--acento);
+    box-shadow: none;
 }
 
-/* El selector de estado va en línea con su botón: más compacto */
+/* El selector de estado va en línea con los botones: misma altura que un .btn */
 .form-estado-rapido select {
     width: auto;
-    padding: 8px 12px;
+    padding: 12px 36px 12px 14px;
+    color: var(--texto);
 }
 
 .form-extras {
@@ -545,6 +534,12 @@
     white-space: nowrap;
 }
 
+/* En la barra de enlaces el botón es algo más bajo para que no toque los bordes */
+.barra-enlaces .btn-cabecera {
+    height: 34px;
+    margin: 8px 0;
+}
+
 /* Colores de cada estado con las variables de Bootstrap */
 .btn-primario {
     --bs-btn-color: var(--sobre-acento);
@@ -563,10 +558,10 @@
     --bs-btn-bg: transparent;
     --bs-btn-border-color: var(--acento);
     --bs-btn-hover-color: var(--acento);
-    --bs-btn-hover-bg: var(--fondo);
+    --bs-btn-hover-bg: var(--acento-suave);
     --bs-btn-hover-border-color: var(--acento);
     --bs-btn-active-color: var(--acento);
-    --bs-btn-active-bg: var(--fondo);
+    --bs-btn-active-bg: var(--acento-suave);
     --bs-btn-active-border-color: var(--acento);
 }
 
@@ -599,4 +594,30 @@
 .alerta-exito p,
 .alerta-error p {
     font-size: 14px;
+}
+
+/* ---------- Errores de validación (los crea validaciones.js) ---------- */
+/* Texto de error bajo el campo */
+.mensaje-error {
+    color: var(--error-texto);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Campo con error: borde rojo, también al enfocarlo */
+.campo .invalido,
+.campo .invalido:focus {
+    border-color: var(--error-texto);
+    outline-color: var(--error-texto);
+}
+
+/* Resumen arriba del formulario, con el mismo aspecto que .alerta-error */
+.resumen-formulario {
+    margin-bottom: 20px;
+    padding: 12px 16px;
+    border-left: 4px solid var(--peligro);
+    background: var(--peligro-fondo);
+    color: var(--error-texto);
+    font-size: 14px;
+    font-weight: 600;
 }
