@@ -93,14 +93,5 @@ flowchart TD
 | Bloque | Qué agrupa |
 |---|---|
 | **Sin sesión: visitante** | Lo que puede hacer cualquiera: buscar, ver fichas, escuchar el audio, marcar favoritos, cambiar el tema y ver Sobre nosotros. Los favoritos, el último libro y el tema se guardan en cookies del navegador |
-| **Acceso (login.php)** | Iniciar sesión o registrarse, con la comprobación de los datos |
+| **Acceso (login.php)** | Iniciar sesión o registrarse, con la comprobación de los datos. Si son incorrectos (usuario o contraseña que no coinciden, campos vacíos, usuario o correo ya registrado...), `login.php` muestra el error en el mismo formulario y se puede repetir. Si son correctos, guarda el usuario en `$_SESSION` y lleva al catálogo con la sesión iniciada |
 | **Con sesión: usuario registrado** | Lo que solo se puede hacer con la sesión iniciada (`$_SESSION`). Dentro hay dos grupos: **Gestionar libros** (añadir, editar, cambiar el estado y eliminar) y **Reseñas** (publicar y borrar las propias), además de cerrar sesión. Borrar un libro o una reseña pide confirmación antes |
-
-## Cómo leer el inicio de sesión
-
-El rombo **«¿Datos correctos?»** es una decisión: según la respuesta, el usuario sigue un camino u otro.
-
-| Respuesta | Qué ha pasado | Qué hace la aplicación |
-|---|---|---|
-| **No** | El correo o usuario no existe, la contraseña no coincide (`password_verify()` falla) o, en el registro, hay algún error (campo vacío, usuario o correo ya registrado, contraseñas distintas...) | `login.php` no redirige: muestra el mensaje de error en el mismo formulario y el usuario puede volver a intentarlo. Es un bucle: se repite hasta que los datos son correctos |
-| **Sí** | Los datos son correctos o el registro es válido | Guarda en `$_SESSION` el id, el usuario y el nombre, y redirige al catálogo. Desde ese momento es un «Usuario con sesión» y puede hacer las acciones del bloque «Con sesión» |
