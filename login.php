@@ -69,7 +69,7 @@ if($_SERVER["REQUEST_METHOD"] === "POST") {
         }
 
         // Limitamos el usuario para que quepa en la cabecera
-        if ($nombreUsuario !== "" && (strlen($nombreUsuario) < 3 || strlen($nombreUsuario) > 20)) {
+        if ($nombreUsuario !== "" && (mb_strlen($nombreUsuario) < 3 || mb_strlen($nombreUsuario) > 20)) {
             $errores[] = "El nombre de usuario debe tener entre 3 y 20 caracteres.";
         }
 
@@ -176,13 +176,6 @@ require_once __DIR__ . "/includes/header.php";
                         </label>
                     </div>
 
-                    <div>
-                        <label class="auth-recordar">
-                            <input type="checkbox" name="recordarme" checked>
-                            <span>Recordar mi sesión</span>
-                        </label>
-                    </div>
-
                     <div class="d-flex flex-column gap-2 mt-2">
                         <button type="submit" class="btn btn-primario">Iniciar sesión</button>
                         <button type="button" class="btn btn-secundario" data-panel="panel-registro">Registrar nueva cuenta</button>
@@ -218,13 +211,6 @@ require_once __DIR__ . "/includes/header.php";
                         <label class="campo col-md-6">
                             <span>Repetir contraseña <b>*</b></span>
                             <input type="password" name="reg_pass2" required placeholder="Repite tu contraseña" minlength="6" autocomplete="new-password">
-                        </label>
-                    </div>
-
-                    <div>
-                        <label class="auth-recordar">
-                            <input type="checkbox" name="terminos" required checked>
-                            <span>Acepto las normas comunitarias y la política de privacidad de La Estantería</span>
                         </label>
                     </div>
 

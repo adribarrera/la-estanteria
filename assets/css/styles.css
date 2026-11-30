@@ -356,22 +356,6 @@ button {
     box-shadow: var(--pestana-sombra);
 }
 
-.auth-recordar {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--texto-sec);
-    font-size: 13px;
-    cursor: pointer;
-}
-
-.auth-recordar input {
-    width: 16px;
-    height: 16px;
-    accent-color: var(--acento);
-    cursor: pointer;
-}
-
 /* ---------- Sobre nosotros ---------- */
 .sobre-banner,
 .booktrailer {
