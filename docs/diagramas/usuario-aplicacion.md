@@ -7,6 +7,14 @@ Recorrido de un usuario por La Estantería. Las acciones están agrupadas en tre
 Lo que puede hacer cualquiera al entrar en la web. Desde el catálogo se puede ir al acceso, que sigue en la parte 2.
 
 ```mermaid
+---
+config:
+  flowchart:
+    wrappingWidth: 400
+    subGraphTitleMargin:
+      top: 8
+      bottom: 22
+---
 flowchart TD
     inicio(["Entra en La Estantería"]) --> catalogo["Catálogo (index.php)"]
 
@@ -35,6 +43,14 @@ flowchart TD
 Iniciar sesión o registrarse. Si los datos son correctos, el usuario pasa a la parte 3.
 
 ```mermaid
+---
+config:
+  flowchart:
+    wrappingWidth: 400
+    subGraphTitleMargin:
+      top: 8
+      bottom: 22
+---
 flowchart TD
     subgraph acceso["Acceso (login.php)"]
         desdeParte1(["Viene del catálogo<br/>(parte 1)"])
@@ -55,6 +71,14 @@ flowchart TD
 Lo que solo se puede hacer con la sesión iniciada. Al cerrar sesión se vuelve al catálogo como visitante (parte 1).
 
 ```mermaid
+---
+config:
+  flowchart:
+    wrappingWidth: 400
+    subGraphTitleMargin:
+      top: 8
+      bottom: 22
+---
 flowchart TD
     subgraph conSesion["Con sesión: usuario registrado"]
         desdeParte2(["Viene del acceso<br/>(parte 2)"])
