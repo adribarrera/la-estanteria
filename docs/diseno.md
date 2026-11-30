@@ -134,7 +134,7 @@ Hay dos actores. El **visitante** es cualquier persona que entra en la web sin i
 | Página | Archivo | Cómo se llega | ¿Pide sesión? |
 |---|---|---|---|
 | Catálogo | `index.php` | Es la página de entrada. También desde el logo, el enlace «Catálogo» de la navbar y al terminar acciones como iniciar o cerrar sesión, o eliminar un libro | No |
-| Búsqueda | `index.php?q=...` | Desde el buscador de la cabecera. Mientras se escribe, el catálogo se filtra en vivo; al pulsar Intro se envía la búsqueda | No |
+| Búsqueda | `index.php?q=...` | Desde el buscador de la cabecera. En el catálogo filtra en vivo mientras se escribe; desde las demás páginas, al pulsar Intro abre el catálogo con esa búsqueda | No |
 | Reseñas recientes | `index.php#resenas-destacadas` | Enlace «Reseñas recientes» de la navbar, que baja hasta esa sección del catálogo | No |
 | Detalle del libro | `detalle.php?id=N` | Pulsando una portada del catálogo o el título de un libro en una reseña destacada | No para verlo. Sí para cambiar el estado, publicar o borrar una reseña, editar y eliminar |
 | Formulario de alta | `formulario.php` | Botón «Añadir libro» de la navbar | Sí: sin sesión, redirige a `login.php` |
