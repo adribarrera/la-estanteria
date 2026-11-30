@@ -270,7 +270,7 @@ require_once __DIR__ . "/includes/header.php";
                 </div>
             <?php endif; ?>
 
-            <form id="form-libro" action="<?= $esEdicion ? "formulario.php?id=" . $idLibro : "formulario.php" ?>" method="post" enctype="multipart/form-data" data-validar>
+            <form id="form-libro" action="<?= $esEdicion ? "formulario.php?id=" . $idLibro : "formulario.php" ?>" method="post" enctype="multipart/form-data" data-validar novalidate> <!-- novalidate hace que la validación lo maneje nuestro validaciones.js y no por el navegador -->
                 <div class="row gx-3 gy-4">
                     <label class="campo col-md-6">
                         <span>Título <b>*</b></span>

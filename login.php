@@ -37,7 +37,7 @@ if($_SERVER["REQUEST_METHOD"] === "POST") {
                 // password_verify compara la contraseña escrita en texto plano con el hasheo de la BD
                 if ($usuario && password_verify($password, $usuario["password_hash"])) {
                     session_regenerate_id(true);    // Cambia el id de sesión al loguarse para evitar ataques
-                    
+
                     // Guardamos en $_SESSION (en el servidor) los datos mínimos para identificar al usuario
                     $_SESSION["id_usuario"] = (int) $usuario["id_usuario"];
                     $_SESSION["nombre_usuario"] = $usuario["nombre_usuario"];
@@ -71,6 +71,15 @@ if($_SERVER["REQUEST_METHOD"] === "POST") {
         // Limitamos el usuario para que quepa en la cabecera
         if ($nombreUsuario !== "" && (strlen($nombreUsuario) < 3 || strlen($nombreUsuario) > 20)) {
             $errores[] = "El nombre de usuario debe tener entre 3 y 20 caracteres.";
+        }
+
+        // Mismos límites que las columnas de la base de datos
+        if (mb_strlen($nombreCompleto) > 120) {
+            $errores[] = "El nombre completo no puede superar los 120 caracteres.";
+        }
+
+        if (mb_strlen($email) > 150) {
+            $errores[] = "El correo no puede superar los 150 caracteres.";
         }
 
         // filter_var valida que el texto tenga estructura de correo electrónico
@@ -188,7 +197,7 @@ require_once __DIR__ . "/includes/header.php";
                     <div class="row gx-3 gy-4">
                         <label class="campo col-md-6">
                             <span>Nombre completo <b>*</b></span>
-                            <input type="text" name="reg_nombre" required value="<?= escapar($_POST["reg_nombre"] ?? "") ?>" placeholder="Ej. Clara Montes" autocomplete="name">
+                            <input type="text" name="reg_nombre" required maxlength="120" value="<?= escapar($_POST["reg_nombre"] ?? "") ?>" placeholder="Ej. Clara Montes" autocomplete="name">
                         </label>
 
                         <label class="campo col-md-6">
@@ -198,7 +207,7 @@ require_once __DIR__ . "/includes/header.php";
 
                         <label class="campo col-12">
                             <span>Correo electrónico <b>*</b></span>
-                            <input type="email" name="reg_email" required value="<?= escapar($_POST["reg_email"] ?? "") ?>" placeholder="ejemplo@correo.com" autocomplete="email">
+                            <input type="email" name="reg_email" required maxlength="150" value="<?= escapar($_POST["reg_email"] ?? "") ?>" placeholder="ejemplo@correo.com" autocomplete="email">
                         </label>
 
                         <label class="campo col-md-6">

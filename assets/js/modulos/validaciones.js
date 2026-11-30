@@ -55,7 +55,7 @@ export const Validador = {
             mensajeComprobar: "El año debe estar entre 1000 y el año actual."
         },
         sinopsis: {
-            obligatorio: false,
+            obligatorio: true,
             patron: /^[\s\S]{10,500}$/,
             // [\s\S] puede ser cualquier caracer (incluyendo el salto de linea)
             // {10,500} minimo 10 caracteres, maximo 500

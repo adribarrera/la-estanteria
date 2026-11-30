@@ -40,8 +40,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     $errores[] = "Selecciona una puntuación válida entre 1 y 5 estrellas";
                 }
 
-                if ($comentario === "") {
-                    $errores[] = "El comentario de la reseña no puede estar vacío";
+                // Mismo límite que en validaciones.js
+                if (mb_strlen($comentario) < 10 || mb_strlen($comentario) > 500) {
+                    $errores[] = "El comentario debe tener entre 10 y 500 caracteres.";
                 }
 
                 if (empty($errores)) {
@@ -371,7 +372,7 @@ require_once __DIR__ . "/includes/header.php";
                         <a href="login.php" class="btn btn-primario mt-3">Iniciar sesión o registrarse</a>
                     </div>
                 <?php else: ?>
-                    <form id="form-resena" action="detalle.php?id=<?= $idLibro ?>" method="post">
+                    <form id="form-resena" action="detalle.php?id=<?= $idLibro ?>" method="post" data-validar novalidate>
                         <input type="hidden" name="accion" value="crear_resena">
                         <div class="row gx-3 gy-4">
                             <label class="campo col-12">
