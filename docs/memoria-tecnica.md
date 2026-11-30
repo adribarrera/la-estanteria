@@ -249,7 +249,17 @@ El JavaScript está organizado en **módulos** (`import` / `export`): cada archi
 
 ### Interfaz y validación
 
-<!-- Manuel: interfaz.js (tema y cookie, pestañas del login, confirmaciones), validaciones.js (expresiones regulares, evento submit, mensajes de error) y la depuración con el logger y las DevTools. -->
+Al final de `includes/footer.php` cargamos Bootstrap y después nuestro punto de entrada con `<script type="module" src="assets/js/app.js"></script>`. Cargar Bootstrap antes asegura que sus componentes ya estén listos, y `type="module"` permite dividir el código en archivos con `import` y `export`. Todo arranca cuando termina de cargarse el HTML (`DOMContentLoaded`), momento en que `app.js` inicia cada módulo y los conecta con la página mediante atributos personalizados:
+
+- **Validación (`data-validar`):** marca los formularios de libro y reseña que revisa el validador.
+- **Pestañas (`data-panel`):** indica qué panel mostrar en `login.php`.
+- **Confirmaciones (`data-confirmar`):** guarda el mensaje de aviso en los formularios de borrado.
+
+El módulo `interfaz.js` exporta los objetos **Interfaz** y **logger**. Al iniciar, lee la cookie del tema (reutilizando las funciones de `club.js`) o, si no existe, la preferencia del sistema con `window.matchMedia`; al pulsar el botón, alterna entre claro y oscuro y guarda la cookie 365 días, que PHP lee al recargar para aplicar el tema desde el inicio (ver [decisiones](#decisiones)). En `login.php`, `mostrarPanel` oculta las secciones inactivas con `d-none` y marca la pestaña activa, mientras que en los borrados se lanza `window.confirm()` y se frena el envío con `preventDefault()` si se cancela. Además, `logger` es una función autoejecutable (**IIFE**) que oculta una variable de depuración para mostrar trazas en consola solo al probar, dejando los errores siempre visibles.
+
+El módulo `validaciones.js` centraliza la comprobación en el objeto **Validador**, donde cada campo define si es obligatorio, su **expresión regular** (plantilla de formato) y su mensaje de error, añadiendo en el año una comprobación extra entre 1000 y el actual. Los formularios llevan `novalidate` para ocultar los avisos por defecto del navegador y mostrar los nuestros: al salir del campo (`blur` y `change`) se valida y aparece el error debajo si falla; al enviar (`submit`) se muestra arriba un resumen y se bloquea el envío con `preventDefault()` si hay errores.
+
+Para depurar usamos las herramientas del navegador (F12): la consola con `logger`, *Application* para las cookies y **puntos de interrupción** en *Sources* para pausar el código e inspeccionar variables (prueba [D-01](pruebas.md#6-depuración)). En estos módulos usamos constantes `const` y variables `let`, operadores lógicos y de comparación estricta, conversión a número con `Number()` para el año, condicionales `if / else` y bucles `.forEach()` sobre nodos del HTML.
 
 ### Club: favoritos, última lectura y buscador
 
@@ -351,4 +361,8 @@ Las versiones de XAMPP, Apache, PHP y MariaDB están en [instalación](instalaci
 
 - **El catálogo es compartido.** Cualquier usuario con sesión puede editar o borrar cualquier libro, y el estado de lectura es el mismo para todos. Para un club pequeño es suficiente; en uno grande habría que añadir roles (por ejemplo, un administrador).
 - **Los favoritos y la última lectura se guardan en cookies del navegador.** No se comparten entre dispositivos y se pierden si se borran las cookies. Guardarlos en la base de datos lo solucionaría. Lo hemos hecho así a propósito, para trabajar con cookies en el cliente.
-<!-- Manuel y Neira: añadid vuestras limitaciones -->
+- **Figma**  Diseñar los wireframes de las vistas principales en versión escritorio y móvil antes de maquetar (ver [documento de diseño](diseno.md#4-wireframes)).
+- **Centralizar la validación en un objeto de reglas**  Separar las expresiones regulares y mensajes en `Validador.reglas` permite añadir o cambiar normas sin tocar la lógica que pinta los errores.
+- **Conectar HTML y JS con atributos `data-*`**  `data-validar`, `data-panel` y `data-confirmar` evitan mezclar código JavaScript dentro de las etiquetas HTML y hacen que el mismo script sirva para varios formularios.
+- **Detectar el tema del sistema con `matchMedia`**  Si es la primera visita y no hay cookie guardada, la web respeta automáticamente si el usuario tiene el modo oscuro activado en su sistema operativo.
+- **Respetar `prefers-reduced-motion` en el banner**  En «Sobre nosotros», si el usuario tiene activada la reducción de movimiento en su sistema, se muestra una imagen fija en lugar de la animación.
