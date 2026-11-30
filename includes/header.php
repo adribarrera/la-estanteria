@@ -92,7 +92,7 @@ $temaOscuro = ($_COOKIE["tema"] ?? "") === "oscuro";
             <div class="collapse navbar-collapse menu-principal" id="menu-enlaces">
                 <div class="navbar-nav">
                     <a href="index.php" <?= $paginaActiva === 'catalogo' ? 'class="activo" aria-current="page"' : '' ?>>Catálogo</a>
-                    <a href="index.php#resenas-destacadas">Reseñas recientes</a>
+                    <a href="index.php#resenas-recientes">Reseñas recientes</a>
                     <a href="sobre-nosotros.php" <?= $paginaActiva === 'sobre-nosotros' ? 'class="activo" aria-current="page"' : '' ?>>Sobre nosotros</a>
                 </div>
 

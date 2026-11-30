@@ -9,13 +9,11 @@ export class LectorClub {
      * Inicializa el lector. Se ejecuta automáticamente al crearlo con new.
      * @param {string|null} ultimoLibro - Título del último libro consultado, o null.
      * @param {string[]} favoritos - Lista de títulos.
-     * @param {string} generoPreferido - Género favorito.
      */
-    constructor(ultimoLibro = null, favoritos = [], generoPreferido = '') {
+    constructor(ultimoLibro = null, favoritos = []) {
         // Guardamos datos en el objeto.
         this.ultimoLibro = ultimoLibro;
         this.favoritos = favoritos;
-        this.generoPreferido = generoPreferido;
     }
 
     /**
@@ -26,16 +24,6 @@ export class LectorClub {
     registrarVisita(titulo) {
         // Se guarda el título del libro visitado.
         this.ultimoLibro = titulo;
-    }
-
-    /**
-     * Guarda el género preferido del lector.
-     * @param {string} genero - Género del libro consultado.
-     * @returns {void}
-     */
-    guardarGenero(genero) {
-        //Se guarda el género preferido del lector.
-        this.generoPreferido = genero;
     }
 
     /**
@@ -56,39 +44,6 @@ export class LectorClub {
         // Ya estaba: lo quitamos.
         this.favoritos.splice(posicion, 1);
         return false;
-    }
-
-    /**
-     * Devuelve un resumen legible con los datos del lector.
-     * @returns {string} Texto con el último libro, los favoritos y el género preferido.
-     */
-    obtenerResumen() {
-        // Texto del último libro consultado
-        let ultimo;
-        if (this.ultimoLibro) {
-            ultimo = `Último libro: ${this.ultimoLibro}`;
-        } else {
-            ultimo = 'No hay visitas recientes.';
-        }
-
-        // Texto de la lista de favoritos
-        let favs;
-        if (this.favoritos.length > 0) {
-            favs = `Favoritos: ${this.favoritos.join(', ')}`;
-        } else {
-            favs = 'No hay favoritos.';
-        }
-
-        // Texto del género preferido
-        let genero;
-        if (this.generoPreferido) {
-            genero = `Género preferido: ${this.generoPreferido}`;
-        } else {
-            genero = 'No hay género preferido.';
-        }
-
-        // Unimos las tres líneas en un solo texto con template literals
-        return `${ultimo}\n${favs}\n${genero}`;
     }
 }
 

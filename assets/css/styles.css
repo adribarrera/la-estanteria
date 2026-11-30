@@ -106,7 +106,7 @@ button {
 }
 
 /* Al saltar a una sección, la cabecera fija no la tapa */
-#resenas-destacadas {
+#resenas-recientes {
     scroll-margin-top: 106px;
 }
 

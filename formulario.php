@@ -246,6 +246,16 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 $errores[] = "Ha ocurrido un error al guardar el libro.";
             }
         }
+
+        // Si algo ha fallado después de subir los archivos los borramos para no dejar basura
+        if (!empty($errores)) {
+            if ($nuevaPortadaNombre !== null && is_file($dirPortadas . $nuevaPortadaNombre)) {
+                unlink($dirPortadas . $nuevaPortadaNombre);
+            }
+            if ($nuevoAudioNombre !== null && is_file($dirAudio . $nuevoAudioNombre)) {
+                unlink($dirAudio . $nuevoAudioNombre);
+            }
+        }
     }
 }
 
