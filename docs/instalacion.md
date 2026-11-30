@@ -14,16 +14,16 @@ Aplicación web de club de lectura: permite consultar un catálogo de libros, pu
 Para ejecutar el proyecto en local se ha utilizado el siguiente entorno:
 
 - **Servidor local:** [XAMPP v8.2.12](https://www.apachefriends.org/) con **Apache**, **MySQL** y **phpMyAdmin**.
-- **PHP:** [8.2.12]
-- **Base de datos:** [MariaDB 10.4.32 / MySQL 8.0]
-- **Navegador:** [Google Chrome / Mozilla Firefox]
+- **PHP:** 8.2.12
+- **Base de datos:** MySQL 8.0
+- **Navegador:** Google Chrome / Mozilla Firefox
 
 ## Instalación
 
 1. **Clona el proyecto** en la carpeta `htdocs` de XAMPP, de modo que quede en `htdocs/la-estanteria/`. El nombre de la carpeta tiene que ser exactamente ese:
 
    ```bash
-   git clone [URL_DEL_REPOSITORIO] la-estanteria
+   git clone https://github.com/adribarrera/la-estanteria.git
    ```
 
 2. **Arranca los servicios.** En el panel de control de XAMPP pulsa **Start** en **Apache** y en **MySQL**.
@@ -54,9 +54,7 @@ Si tu instalación es distinta (por ejemplo, si tienes contraseña en MySQL, usa
 
    <http://localhost/la-estanteria/index.php>
 
-2. **Inicia sesión con el usuario de prueba** creado al importar `schema.sql`:
-   - **Usuario / Correo:** `[correo_o_usuario_de_prueba]`
-   - **Contraseña:** `123456`
+2. **Registrate en la plataforma:** La base de datos no incluye un usuario de prueba, por lo que tendrás que registrarte en el apartado de "Log In" y podrás experimentar todas las funcionalidades de la página.
 
 3. **Comprueba que funciona:** debería cargarse la página principal con el catálogo de libros, mostrarse tu sesión iniciada en la barra de navegación y permitirte consultar fichas, publicar reseñas y gestionar tus lecturas.
 
