@@ -84,7 +84,7 @@ Header con logo y buscador, navbar fijo, cuadrícula de libros agrupada por gén
 
 | Escritorio | Móvil |
 |---|---|
-| ![Catálogo escritorio](img/inicio.jpeg) | ![Catálogo móvil](img/inicio-movil.jpg) |
+| ![Catálogo escritorio](img/wireframes/inicio.jpeg) | ![Catálogo móvil](img/wireframes/inicio-movil.jpg) |
 
 ### Detalle del libro y reseñas 
 
@@ -92,7 +92,7 @@ Portada, datos y valoración, resumen y listado de reseñas.
 
 | Escritorio | Móvil |
 |---|---|
-| ![Detalle escritorio](img/detalle-libro.png) | ![Detalle móvil](img/detalle-libro-movil.jpg) |
+| ![Detalle escritorio](img/wireframes/detalle-libro.png) | ![Detalle móvil](img/wireframes/detalle-libro-movil.jpg) |
 
 ### Formulario de alta y edición 
 
@@ -100,7 +100,7 @@ Campos obligatorios (título, autor, género, año, sinopsis, estado de lectura 
 
 | Escritorio | Móvil |
 |---|---|
-| ![Formulario escritorio](img/formulario.png) | ![Formulario móvil](img/formulario-movil.jpg) |
+| ![Formulario escritorio](img/wireframes/formulario.png) | ![Formulario móvil](img/wireframes/formulario-movil.jpg) |
 
 ### Log In 
 
@@ -108,13 +108,46 @@ Campos obligatorios para poder iniciar sesión/registrarse dependiendo del estad
 
 | Escritorio | Móvil |
 |---|---|
-| ![Log In escritorio](img/login-inicio-sesion.png) | ![Log In móvil](img/login-movil.jpg) |
+| ![Log In escritorio](img/wireframes/login-inicio-sesion.png) | ![Log In móvil](img/wireframes/login-movil.jpg) |
 
 | Escritorio | Móvil |
 |---|---|
-| ![Registrarse escritorio](img/login-registro.png) | ![Registrarse móvil](img/login-registro-movil.jpg) |
+| ![Registrarse escritorio](img/wireframes/login-registro.png) | ![Registrarse móvil](img/wireframes/login-registro-movil.jpg) |
 
-## 5. Implementación de los estilos
+## 5. Navegación
+
+La Estantería tiene pocas páginas y todas se alcanzan desde la cabecera, que es la misma en toda la web. Cualquiera puede consultar el catálogo; para cambiar datos hay que iniciar sesión.
+
+### Casos de uso
+
+Hay dos actores. El **visitante** es cualquier persona que entra en la web sin iniciar sesión. El **usuario registrado** puede hacer todo lo que hace el visitante y, además, modificar el catálogo y escribir reseñas.
+
+![Diagrama de casos de uso con los actores visitante y usuario registrado](img/casos-uso.png)
+
+| Actor | Qué puede hacer |
+|---|---|
+| Visitante | Ver el catálogo, buscar libros, ver el detalle de un libro, leer reseñas, escuchar el audio, cambiar el tema, marcar favoritos, registrarse e iniciar sesión |
+| Usuario registrado | Todo lo anterior, y además añadir, editar y eliminar libros, cambiar el estado de lectura, publicar reseñas, borrar sus propias reseñas y cerrar sesión |
+
+### Páginas y cómo se llega a cada una
+
+| Página | Archivo | Cómo se llega | ¿Pide sesión? |
+|---|---|---|---|
+| Catálogo | `index.php` | Es la página de entrada. También desde el logo, el enlace «Catálogo» de la navbar y al terminar acciones como iniciar o cerrar sesión, o eliminar un libro | No |
+| Búsqueda | `index.php?q=...` | Desde el buscador de la cabecera. Mientras se escribe, el catálogo se filtra en vivo; al pulsar Intro se envía la búsqueda | No |
+| Reseñas recientes | `index.php#resenas-destacadas` | Enlace «Reseñas recientes» de la navbar, que baja hasta esa sección del catálogo | No |
+| Detalle del libro | `detalle.php?id=N` | Pulsando una portada del catálogo o el título de un libro en una reseña destacada | No para verlo. Sí para cambiar el estado, publicar o borrar una reseña, editar y eliminar |
+| Formulario de alta | `formulario.php` | Botón «Añadir libro» de la navbar | Sí: sin sesión, redirige a `login.php` |
+| Formulario de edición | `formulario.php?id=N` | Botón «Editar libro» del detalle | Sí: sin sesión, redirige a `login.php` |
+| Acceso | `login.php` | Botón «Login» de la cabecera o «Iniciar sesión o registrarse» en el detalle de un libro. Tiene dos pestañas: iniciar sesión y registrarse | No. Si ya hay sesión, redirige al catálogo |
+| Sobre nosotros | `sobre-nosotros.php` | Enlace «Sobre nosotros» de la navbar | No |
+| Cerrar sesión | `logout.php` | Botón «Salir» de la cabecera, que solo aparece con la sesión iniciada | Sí. Cierra la sesión y vuelve al catálogo |
+
+Las opciones que piden sesión no se muestran a quien no la ha iniciado. En el detalle de un libro, el visitante ve los datos y las reseñas, pero no los botones de editar, eliminar o cambiar el estado, ni el formulario de reseña: en su lugar aparece un botón para iniciar sesión. Además, aunque alguien intentara enviar esas acciones directamente, el servidor comprueba la sesión antes de hacer nada.
+
+El recorrido completo del usuario, paso a paso, está en el [diagrama de flujo del usuario](diagramas/usuario-aplicacion.md).
+
+## 6. Implementación de los estilos
 
 ### Bootstrap y estilos propios
 
@@ -162,7 +195,7 @@ Usamos los mismos que Bootstrap para que la estructura y el menú cambien a la v
 
 Respecto a los wireframes, quitamos el enlace «Inicio» de la navbar porque llevaba al mismo sitio que «Catálogo». El logo también lleva a la página principal.
 
-## 6. Atribuciones
+## 7. Atribuciones
 
 - Fuentes: Inter (SIL OFL 1.1) y Georgia (fuente del sistema).
 - Wireframes: elaborados por el equipo con Figma a partir de bocetos a mano.
