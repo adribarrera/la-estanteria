@@ -8,7 +8,7 @@ Todas las portadas las he montado en GIMP a partir de una plantilla propia: una 
 
 | Archivo | Fuente | Autor de la foto | Licencia | Herramienta |
 |---|---|---|---|---|
-| `img/portadas/dune_portada.webp` | Pexels | No se anotó al descargarla (ver nota) | Licencia Pexels | GIMP |
+| `img/portadas/dune_portada.webp` | [Pexels](https://www.pexels.com/) | No se anotó al descargarla (ver nota) | Licencia Pexels | GIMP |
 | `img/portadas/nombre_viento_portada.webp` | [Pexels](https://www.pexels.com/photo/8757601/) | Mohammed Yousif | Licencia Pexels | GIMP |
 | `img/portadas/don_quijote_portada.webp` | [Pexels](https://www.pexels.com/photo/6007183/) | Huys Photography | Licencia Pexels | GIMP |
 | `img/portadas/frankenstein_portada.webp` | [Pexels](https://www.pexels.com/photo/12889586/) | anish | Licencia Pexels | GIMP |
