@@ -217,11 +217,24 @@
     font-size: clamp(28px, 3vw, 39px);
 }
 
-.encabezado-seccion>p {
+.encabezado-seccion>p,
+.datos-lector {
     max-width: 360px;
     color: var(--texto-sec);
     font-size: 13px;
     text-align: right;
+}
+
+/* Títulos enlazados en última lectura y favoritos */
+.datos-lector a {
+    color: var(--acento);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.datos-lector a:hover,
+.datos-lector a:focus-visible {
+    text-decoration: underline;
 }
 
 .sobretitulo {

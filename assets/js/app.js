@@ -6,6 +6,7 @@ import { Slider } from "./modulos/slider.js";
 document.addEventListener("DOMContentLoaded", () => {
     Interfaz.iniciarTema();
     Interfaz.iniciarPestanas();
+    Interfaz.iniciarConfirmaciones();
     Validador.iniciarFormularios();
     Slider.iniciar();
     iniciarClub();

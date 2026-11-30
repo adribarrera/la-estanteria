@@ -11,7 +11,7 @@
         padding-bottom: 44px;
     }
 
-    #resenas-destacadas {
+    #resenas-recientes {
         scroll-margin-top: 90px;
     }
 
@@ -65,7 +65,8 @@
         margin-bottom: 30px;
     }
 
-    .encabezado-seccion>p {
+    .encabezado-seccion>p,
+    .datos-lector {
         max-width: 280px;
         text-align: left;
     }

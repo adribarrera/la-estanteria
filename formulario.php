@@ -246,6 +246,16 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                 $errores[] = "Ha ocurrido un error al guardar el libro.";
             }
         }
+
+        // Si algo ha fallado después de subir los archivos los borramos para no dejar basura
+        if (!empty($errores)) {
+            if ($nuevaPortadaNombre !== null && is_file($dirPortadas . $nuevaPortadaNombre)) {
+                unlink($dirPortadas . $nuevaPortadaNombre);
+            }
+            if ($nuevoAudioNombre !== null && is_file($dirAudio . $nuevoAudioNombre)) {
+                unlink($dirAudio . $nuevoAudioNombre);
+            }
+        }
     }
 }
 
@@ -270,7 +280,7 @@ require_once __DIR__ . "/includes/header.php";
                 </div>
             <?php endif; ?>
 
-            <form id="form-libro" action="<?= $esEdicion ? "formulario.php?id=" . $idLibro : "formulario.php" ?>" method="post" enctype="multipart/form-data" data-validar>
+            <form id="form-libro" action="<?= $esEdicion ? "formulario.php?id=" . $idLibro : "formulario.php" ?>" method="post" enctype="multipart/form-data" data-validar novalidate> <!-- novalidate hace que la validación lo maneje nuestro validaciones.js y no por el navegador -->
                 <div class="row gx-3 gy-4">
                     <label class="campo col-md-6">
                         <span>Título <b>*</b></span>

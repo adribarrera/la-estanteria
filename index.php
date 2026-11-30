@@ -111,9 +111,9 @@ require_once __DIR__ . "/includes/header.php";
             <?php endif; ?>
         </section>
 
-        <section class="seccion seccion-alterna" id="resenas-destacadas">
+        <section class="seccion seccion-alterna" id="resenas-recientes">
             <div class="encabezado-seccion">
-                <h2>Reseñas destacadas</h2>
+                <h2>Reseñas recientes</h2>
                 <p>Lo que está leyendo el club esta semana.</p>
             </div>
 

@@ -26,7 +26,7 @@ export const Validador = {
         titulo: {
             obligatorio: true,
             patron: /^.{2,100}$/,
-            mensaje: "El titulo debe tener entre 2 y 100 caracteres."
+            mensaje: "El título debe tener entre 2 y 100 caracteres."
         },
         autor: {
             obligatorio: true,
@@ -47,7 +47,7 @@ export const Validador = {
         anio_publicacion: {
             obligatorio: true,
             patron: /^\d{4}$/,
-            // (d) debe de haber un digito del 1-9
+            // (d) debe de haber un digito del 0-9
             // ({4}) debe de aparecer 4 digitos
             // ($) no puede haber mas caracteres
             mensaje: "Escribe un año de 4 cifras",
@@ -55,9 +55,9 @@ export const Validador = {
             mensajeComprobar: "El año debe estar entre 1000 y el año actual."
         },
         sinopsis: {
-            obligatorio: false,
+            obligatorio: true,
             patron: /^[\s\S]{10,500}$/,
-            // [\s\S] puede ser cualquier caracer (incluyendo el salto de linea)
+            // [\s\S] puede ser cualquier caracter (incluyendo el salto de linea)
             // {10,500} minimo 10 caracteres, maximo 500
             mensaje: "La sinopsis debe tener entre 10 y 500 caracteres."
         },
@@ -73,7 +73,7 @@ export const Validador = {
         }
     },
 
-    // devuelve el elemnto de aviso de un campo, en caso de que no exista, crea uno nuevo
+    // devuelve el elemento de aviso de un campo, en caso de que no exista, crea uno nuevo
     obtenerAviso(campo, control) {
         let aviso = campo.querySelector(".mensaje-error");
         if (!aviso) {

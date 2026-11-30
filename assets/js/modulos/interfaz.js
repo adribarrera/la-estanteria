@@ -31,6 +31,7 @@ export const Interfaz = {
         pestana: ".auth-tab", // pestañas de login.php
         panel: ".auth-panel", // paneles que muestran las pestañas
         cambioPanel: "[data-panel]", // todo lo que cambia de panel: pestañas y botones secundarios
+        confirmar: "form[data-confirmar]", // formularios que piden confirmación antes de enviarse
     },
 
     // aplica el tema claro / oscuro, guarda el tema actual y actualiza el boton de cambiar de tema
@@ -108,5 +109,19 @@ export const Interfaz = {
             });
         });
         logger.info("Pestañas iniciadas.");
+    },
+
+    // pide confirmación antes de enviar los formularios con data-confirmar (borrar libro o reseña)
+    iniciarConfirmaciones() {
+        document.querySelectorAll(this.selectores.confirmar).forEach((formulario) => {
+            formulario.addEventListener("submit", (evento) => {
+                const mensaje = formulario.getAttribute("data-confirmar");
+                // confirm devuelve false si se pulsa Cancelar, y entonces no se envía
+                if (!window.confirm(mensaje)) {
+                    evento.preventDefault();
+                }
+            });
+        });
+        logger.info("Confirmaciones iniciadas.");
     }
 };
