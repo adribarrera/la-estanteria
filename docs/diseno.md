@@ -147,6 +147,10 @@ Las opciones que piden sesión no se muestran a quien no la ha iniciado. En el d
 
 El recorrido completo del usuario, paso a paso, está en el [diagrama de flujo del usuario](diagramas/usuario-aplicacion.md).
 
+### Cambios respecto a los wireframes
+
+Respecto a los wireframes, quitamos el enlace «Inicio» de la navbar porque llevaba al mismo sitio que «Catálogo». El logo también lleva a la página principal.
+
 ## 6. Implementación de los estilos
 
 ### Bootstrap y estilos propios
@@ -190,10 +194,6 @@ Usamos los mismos que Bootstrap para que la estructura y el menú cambien a la v
 - Los tres formularios (libro, reseña y acceso) comparten `.tarjeta-form`, `.cabecera-form` y `.campo`. El de acceso solo añade un modificador para ser más estrecho y centrado.
 - Todas las secciones usan `.seccion` con el mismo espaciado; las que tienen fondo de tarjeta añaden `.seccion-alterna`.
 - Las alertas de error y de éxito tienen la misma forma y solo cambia el color.
-
-### Navegación implementada
-
-Respecto a los wireframes, quitamos el enlace «Inicio» de la navbar porque llevaba al mismo sitio que «Catálogo». El logo también lleva a la página principal.
 
 ## 7. Atribuciones
 
