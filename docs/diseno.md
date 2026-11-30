@@ -7,7 +7,7 @@
 **Decisiones de comunicación visual:**
 
 - **Estética editorial y cálida.** El crema, el marrón tinta y el terracota evocan el papel y una estantería en casa. Transmiten calma y cercanía, lo contrario de una interfaz fría y recargada.
-- **Las portadas son las protagonistas.** El catálogo es una cuadrícula de portadas y la interfaz se mantiene discreta para no competir con ellas.
+- **Las portadas son las protagonistas.** El catálogo muestra los libros en filas de portadas, una por género, y la interfaz se mantiene discreta para no competir con ellas.
 - **Tipografía con serifa en los títulos.** Da carácter literario y separa los títulos de las obras del resto de la interfaz, que usa una sans-serif neutra y legible.
 - **Modo claro y modo oscuro.** El claro (papel crema) sirve para la lectura diurna. El oscuro (marrón tostado suave) sirve para consultar el club por la noche sin cansar la vista. La preferencia se guarda y se recuerda en las siguientes visitas.
 - **Navegación simple.** Tres pantallas principales (catálogo, detalle y formulario), una jerarquía clara y un navbar fijo, para que cualquier usuario se oriente sin aprendizaje previo.
@@ -151,6 +151,12 @@ El recorrido completo del usuario, paso a paso, está en el [diagrama de flujo d
 
 Respecto a los wireframes, quitamos el enlace «Inicio» de la navbar porque llevaba al mismo sitio que «Catálogo». El logo también lleva a la página principal.
 
+«Añadir libro» no va en la lista de enlaces, sino como botón con el color de acento a la derecha de la barra: es una acción, no una sección, y así se distingue del resto.
+
+El catálogo pasa de una cuadrícula a una fila por género con flechas para desplazarse. Con 46 libros, la cuadrícula obligaba a bajar mucho para llegar al último género.
+
+Añadimos la página «Sobre nosotros», que no estaba en los wireframes, para mostrar el banner animado y el booktrailer.
+
 ## 6. Implementación de los estilos
 
 ### Bootstrap y estilos propios
@@ -160,7 +166,7 @@ Usamos Bootstrap 5.3.3 enlazado por CDN junto con estilos propios. Bootstrap se 
 | Con Bootstrap | Con estilos propios |
 |---|---|
 | Navbar con menú hamburguesa en móvil (`navbar`, `collapse`) | Colores, tipografía y forma de todos los elementos |
-| Rejilla de columnas (`row`, `col-*`) en reseñas, detalle y formularios | Rejilla de portadas: son 5 por fila y no encajan en las 12 columnas de Bootstrap |
+| Rejilla de columnas (`row`, `col-*`) en reseñas, detalle y formularios | Slider de portadas por género: una fila con desplazamiento horizontal y flechas, que no encaja en las 12 columnas de Bootstrap |
 | Utilidades de alineación y espaciado (`d-flex`, `gap-*`, `mt-*`…) | Campos, alertas y tarjetas: los de Bootstrap tienen colores fijos que no cambian con nuestro modo oscuro |
 | Base de los botones (`.btn`), con nuestros colores en sus variables `--bs-btn-*` | |
 | Normalización de estilos del navegador (Reboot) | |
@@ -187,13 +193,25 @@ Se cargan en este orden, de lo general a lo particular: Bootstrap, `components.c
 Usamos los mismos que Bootstrap para que la estructura y el menú cambien a la vez:
 
 - **Menos de 768 px** (`md`): menú hamburguesa, columnas apiladas y márgenes de móvil.
-- **Menos de 576 px** (`sm`): las portadas pasan de 5 a 2 por fila. Entre 576 y 767 px todavía caben 5.
+- **Menos de 576 px** (`sm`): se reduce la separación entre las portadas del slider para que quepan más.
 
 ### Componentes reutilizados
 
-- Los tres formularios (libro, reseña y acceso) comparten `.tarjeta-form`, `.cabecera-form` y `.campo`. El de acceso solo añade un modificador para ser más estrecho y centrado.
+- Los tres formularios (libro, reseña y acceso) comparten `.tarjeta-form`, `.cabecera-form` y `.campo`. El de reseña y el de acceso solo añaden un modificador (`.tarjeta-form-resena` y `.tarjeta-auth`) para ajustar su tamaño.
 - Todas las secciones usan `.seccion` con el mismo espaciado; las que tienen fondo de tarjeta añaden `.seccion-alterna`.
 - Las alertas de error y de éxito tienen la misma forma y solo cambia el color.
+
+### Validación
+
+Validamos las cuatro hojas con el [validador CSS del W3C](https://jigsaw.w3.org/css-validator/), sin errores.
+
+| `components.css` | `styles.css` |
+|---|---|
+| ![Validación de components.css](img/validacion-css/validacion-components.png) | ![Validación de styles.css](img/validacion-css/validacion-styles.png) |
+
+| `responsive.css` | `dark-theme.css` |
+|---|---|
+| ![Validación de responsive.css](img/validacion-css/validacion-responsive.png) | ![Validación de dark-theme.css](img/validacion-css/validacion-dark-theme.png) |
 
 ## 7. Atribuciones
 
