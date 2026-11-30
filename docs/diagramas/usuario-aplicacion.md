@@ -18,8 +18,9 @@ flowchart TD
     %% Inicio de sesión: la decisión que separa visitante y usuario registrado
     catalogo --> login["Iniciar sesión / Registrarse<br/>(login.php)"]
     login --> sesion{"¿Datos correctos?"}
-    sesion -->|No| login
-    sesion -->|Sí| registrado["Usuario con sesión"]
+    sesion -->|No| error["Se muestra el mensaje de error<br/>(sigue en login.php)"]
+    error -->|"Vuelve a intentarlo"| login
+    sesion -->|Sí| registrado["Usuario con sesión<br/>(se guarda en $_SESSION)"]
 
     %% Solo con sesión iniciada ($_SESSION["id_usuario"])
     registrado --> anadir["Añadir un libro con portada y audio<br/>(formulario.php)"]
@@ -31,3 +32,12 @@ flowchart TD
     registrado --> logout(["Cerrar sesión<br/>(logout.php)"])
     logout -->|"Vuelve como visitante"| catalogo
 ```
+
+## Cómo leer el inicio de sesión
+
+El rombo **«¿Datos correctos?»** es una decisión: según la respuesta, el usuario sigue un camino u otro.
+
+| Respuesta | Qué ha pasado | Qué hace la aplicación |
+|---|---|---|
+| **No** | El correo o usuario no existe, la contraseña no coincide (`password_verify()` falla) o, en el registro, hay algún error (campo vacío, usuario o correo ya registrado, contraseñas distintas...) | `login.php` no redirige: muestra el mensaje de error en el mismo formulario y el usuario puede volver a intentarlo. Es un bucle: se repite hasta que los datos son correctos |
+| **Sí** | Los datos son correctos o el registro es válido | Guarda en `$_SESSION` el id, el usuario y el nombre, y redirige al catálogo. Desde ese momento es un «Usuario con sesión» y puede hacer las acciones de la parte inferior del diagrama |
