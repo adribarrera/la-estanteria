@@ -2,8 +2,6 @@
 
 Esta guía explica, paso a paso, cómo se usa cada funcionalidad de La Estantería. Para saber qué puede hacer cada tipo de usuario, consulta el [diagrama de casos de uso](diseno.md#casos-de-uso): el **visitante** puede consultar el catálogo sin registrarse, y el **usuario registrado** puede además añadir y editar libros y escribir reseñas.
 
-![Diagrama de casos de uso](img/casos-uso.png)
-
 Si todavía no tienes la aplicación en marcha, sigue antes las [instrucciones de instalación](instalacion.md).
 
 ## 1. Recorrer el catálogo
