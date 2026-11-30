@@ -8,6 +8,7 @@
     --texto-sec: #8A7F76;
     --acento: #B57F65;
     --acento-hover: #9C6850;
+    --acento-suave: rgba(181, 127, 101, 0.12);
     --borde: rgba(90, 78, 71, 0.18);
     --borde-fuerte: rgba(90, 78, 71, 0.35);
     --campo: #FFFFFF;
@@ -24,6 +25,7 @@
     --exito: #2E7D32;
     --exito-fondo: rgba(46, 125, 50, 0.1);
     --peligro-fondo: rgba(198, 40, 40, 0.1);
+    --error-texto: #C62828;
     --pie-fondo: #8A7F76;
     --pie-texto: #FAF8F2;
     --blanco: #FFFFFF;
@@ -57,7 +59,10 @@ h3 {
     font-size: 1.17em;
 }
 
+/* Columna flex para que el pie quede siempre abajo aunque haya poco contenido */
 body {
+    display: flex;
+    flex-direction: column;
     min-width: 320px;
     min-height: 100vh;
     background: var(--fondo);
@@ -136,17 +141,55 @@ button {
     background: var(--borde-fuerte);
 }
 
+/* Fila de portadas que se desplaza en horizontal cuando no caben (las flechas las crea slider.js) */
 .rejilla-libros {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    display: flex;
     gap: 24px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    /* Espacio para que no se corten el contorno de foco ni el efecto al pasar el ratón */
+    margin: -6px;
+    padding: 6px;
+    scroll-padding: 6px;
 }
 
 .libro {
+    flex: 0 0 clamp(150px, 17vw, 230px);
     min-width: 0;
     display: block;
     color: var(--texto);
     text-decoration: none;
+    scroll-snap-align: start;
+}
+
+/* Flechas del slider */
+.slider-controles {
+    flex: none;
+    display: flex;
+    gap: 8px;
+}
+
+.slider-boton {
+    width: 34px;
+    height: 34px;
+    border: 1px solid var(--borde-fuerte);
+    border-radius: 50%;
+    background: var(--tarjeta);
+    color: var(--texto);
+    font-size: 20px;
+    line-height: 1;
+    transition: background-color .15s ease, color .15s ease;
+}
+
+.slider-boton:hover:not(:disabled) {
+    background: var(--acento);
+    color: var(--sobre-acento);
+}
+
+.slider-boton:disabled {
+    opacity: .4;
+    cursor: default;
 }
 
 .libro>span {
@@ -327,4 +370,63 @@ button {
     height: 16px;
     accent-color: var(--acento);
     cursor: pointer;
+}
+
+/* ---------- Sobre nosotros ---------- */
+.sobre-banner,
+.booktrailer {
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* Banner centrado, sin pasar de su tamaño real (1200 px) */
+.sobre-banner {
+    max-width: 1200px;
+    background: var(--tarjeta);
+    border: 1px solid var(--borde);
+    border-radius: 12px;
+    box-shadow: var(--sombra);
+    overflow: hidden;
+}
+
+.sobre-banner img {
+    width: 100%;
+    height: auto;
+    display: block;
+    margin: 0 auto;
+}
+
+/* Vídeo centrado */
+.booktrailer {
+    max-width: 960px;
+}
+
+.booktrailer video {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    display: block;
+    margin: 0 auto;
+    background: #000;
+    border: 1px solid var(--borde-fuerte);
+    border-radius: 12px;
+    box-shadow: var(--sombra);
+}
+
+.booktrailer figcaption {
+    margin-top: 12px;
+    color: var(--texto-sec);
+    font-size: 13px;
+    text-align: center;
+}
+
+.sobre-tarjeta {
+    height: 100%;
+}
+
+.sobre-tarjeta h3 {
+    margin-bottom: 12px;
+    font-family: var(--fuente-titulo);
+    font-size: 22px;
+    font-weight: 500;
 }

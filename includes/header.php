@@ -90,8 +90,17 @@ $busquedaActual = $_GET["q"] ?? "";
                 <div class="navbar-nav">
                     <a href="index.php" <?= $paginaActiva === 'catalogo' ? 'class="activo" aria-current="page"' : '' ?>>Catálogo</a>
                     <a href="index.php#resenas-destacadas">Reseñas recientes</a>
-                    <a href="formulario.php" <?= $paginaActiva === 'formulario' ? 'class="activo" aria-current="page"' : '' ?>>Añadir libro</a>
+                    <a href="sobre-nosotros.php" <?= $paginaActiva === 'sobre-nosotros' ? 'class="activo" aria-current="page"' : '' ?>>Sobre nosotros</a>
                 </div>
+
+                <!-- Añadir libro va aparte como botón, a la derecha -->
+                <a href="formulario.php" class="btn btn-primario btn-cabecera ms-auto" <?= $paginaActiva === 'formulario' ? 'aria-current="page"' : '' ?>>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" aria-hidden="true">
+                        <path d="M12 5v14M5 12h14"></path>
+                    </svg>
+                    <span>Añadir libro</span>
+                </a>
             </div>
         </nav>
     </div>
