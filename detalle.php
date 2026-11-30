@@ -40,8 +40,9 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
                     $errores[] = "Selecciona una puntuación válida entre 1 y 5 estrellas";
                 }
 
-                if ($comentario === "") {
-                    $errores[] = "El comentario de la reseña no puede estar vacío";
+                // Mismo límite que en validaciones.js
+                if (mb_strlen($comentario) < 10 || mb_strlen($comentario) > 500) {
+                    $errores[] = "El comentario debe tener entre 10 y 500 caracteres.";
                 }
 
                 if (empty($errores)) {
@@ -216,7 +217,7 @@ require_once __DIR__ . "/includes/header.php";
             <?php endif; ?>
 
             <!-- Portada e información del libro -->
-            <div class="row g-5 align-items-center">
+            <div class="row g-4 g-md-5 align-items-center">
                 <div class="col-md-5">
                     <div class="detalle-portada">
                         <div class="portada">
@@ -291,7 +292,7 @@ require_once __DIR__ . "/includes/header.php";
                             <!-- Enlace a edición completa y formulario para borrar -->
                             <div class="d-flex align-items-center gap-2">
                                 <a href="formulario.php?id=<?= $idLibro ?>" class="btn btn-secundario">Editar libro</a>
-                                <form action="detalle.php?id=<?= $idLibro ?>" method="post">
+                                <form action="detalle.php?id=<?= $idLibro ?>" method="post" data-confirmar="¿Seguro que quieres eliminar este libro? También se borrarán sus reseñas.">
                                     <input type="hidden" name="accion" value="eliminar_libro">
                                     <button type="submit" class="btn btn-peligro">Eliminar libro</button>
                                 </form>
@@ -346,7 +347,7 @@ require_once __DIR__ . "/includes/header.php";
                                 </div>
 
                                 <?php if ($esAutorResena): ?>
-                                    <form action="detalle.php?id=<?= $idLibro ?>" method="post" class="ms-auto">
+                                    <form action="detalle.php?id=<?= $idLibro ?>" method="post" class="ms-auto" data-confirmar="¿Seguro que quieres eliminar tu reseña?">
                                         <input type="hidden" name="accion" value="eliminar_resena">
                                         <input type="hidden" name="id_resena" value="<?= (int) $resena["id_resena"] ?>">
                                         <button type="submit" class="btn-texto-peligro" aria-label="Eliminar mi reseña">Eliminar</button>
@@ -371,7 +372,7 @@ require_once __DIR__ . "/includes/header.php";
                         <a href="login.php" class="btn btn-primario mt-3">Iniciar sesión o registrarse</a>
                     </div>
                 <?php else: ?>
-                    <form id="form-resena" action="detalle.php?id=<?= $idLibro ?>" method="post">
+                    <form id="form-resena" action="detalle.php?id=<?= $idLibro ?>" method="post" data-validar novalidate>
                         <input type="hidden" name="accion" value="crear_resena">
                         <div class="row gx-3 gy-4">
                             <label class="campo col-12">

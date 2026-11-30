@@ -33,7 +33,7 @@ export const Slider = {
         fila.siguiente.disabled = fila.rejilla.scrollLeft >= sobrante - 1;
     },
 
-    // Actualiza todas las filas (cal cambiar el tamaño de la ventana o al buscar)
+    // Actualiza todas las filas (al cambiar el tamaño de la ventana o al buscar)
     actualizarTodos() {
         this.filas.forEach((fila) => this.actualizar(fila));
     },

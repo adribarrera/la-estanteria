@@ -106,7 +106,7 @@ button {
 }
 
 /* Al saltar a una sección, la cabecera fija no la tapa */
-#resenas-destacadas {
+#resenas-recientes {
     scroll-margin-top: 106px;
 }
 
@@ -354,22 +354,6 @@ button {
     background: var(--pestana-activa);
     color: var(--acento);
     box-shadow: var(--pestana-sombra);
-}
-
-.auth-recordar {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    color: var(--texto-sec);
-    font-size: 13px;
-    cursor: pointer;
-}
-
-.auth-recordar input {
-    width: 16px;
-    height: 16px;
-    accent-color: var(--acento);
-    cursor: pointer;
 }
 
 /* ---------- Sobre nosotros ---------- */

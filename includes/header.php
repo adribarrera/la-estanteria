@@ -12,10 +12,13 @@ $tituloFinal = isset($tituloPagina) ? escapar($tituloPagina) . " · La Estanter�
 // Valores por defecto para evitar avisos si la página no los define
 $paginaActiva = $paginaActiva ?? "";
 $busquedaActual = $_GET["q"] ?? "";
+
+// Leemos la cookie del tema para que la página salga ya en oscuro y no parpadee
+$temaOscuro = ($_COOKIE["tema"] ?? "") === "oscuro";
 ?>
 
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" <?= $temaOscuro ? 'data-tema="oscuro"' : '' ?>>
 
 <head>
     <meta charset="UTF-8">
@@ -56,9 +59,9 @@ $busquedaActual = $_GET["q"] ?? "";
                         <span aria-hidden="true">⌕</span>
                     </form>
 
-                    <button type="button" class="chip btn-tema" aria-pressed="false">
+                    <button type="button" class="chip btn-tema" aria-pressed="<?= $temaOscuro ? 'true' : 'false' ?>">
                         <span class="punto" aria-hidden="true"></span>
-                        <span class="texto">Tema oscuro</span>
+                        <span class="texto"><?= $temaOscuro ? 'Tema claro' : 'Tema oscuro' ?></span>
                     </button>
 
                     <!-- Si hay sesión iniciada mostramos su usuario y Salir. Si no, el botón de Login -->
@@ -89,7 +92,7 @@ $busquedaActual = $_GET["q"] ?? "";
             <div class="collapse navbar-collapse menu-principal" id="menu-enlaces">
                 <div class="navbar-nav">
                     <a href="index.php" <?= $paginaActiva === 'catalogo' ? 'class="activo" aria-current="page"' : '' ?>>Catálogo</a>
-                    <a href="index.php#resenas-destacadas">Reseñas recientes</a>
+                    <a href="index.php#resenas-recientes">Reseñas recientes</a>
                     <a href="sobre-nosotros.php" <?= $paginaActiva === 'sobre-nosotros' ? 'class="activo" aria-current="page"' : '' ?>>Sobre nosotros</a>
                 </div>
 
