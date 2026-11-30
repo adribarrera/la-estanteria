@@ -1,5 +1,8 @@
 -- La Estantería: estructura de la base de datos y datos de prueba
 
+-- El archivo está en UTF-8 así las tildes se importan bien aunque se elija otra codificación al importar
+SET NAMES utf8mb4;
+
 CREATE DATABASE IF NOT EXISTS la_estanteria CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 
 USE la_estanteria;
