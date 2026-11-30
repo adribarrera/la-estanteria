@@ -17,7 +17,7 @@ El catálogo (`index.php`) es la página de entrada. Los libros aparecen agrupad
 
 ![Catálogo con las filas de portadas por género y las flechas del slider](img/guia/01-catalogo.webp)
 
-Debajo de los géneros están las **reseñas destacadas**. También se llega a ellas con el enlace **Reseñas recientes** de la barra de navegación.
+Debajo de los géneros están las **Reseñas recientes**: las tres últimas que se han publicado. También se llega a ellas con el enlace **Reseñas recientes** de la barra de navegación.
 
 ## 2. Buscar un libro
 
@@ -33,14 +33,14 @@ Desde cualquier otra página, al escribir en el buscador y pulsar **Intro** se a
 
 ## 3. Ver un libro
 
-1. Pulsa la portada de un libro en el catálogo, o el título de un libro en una reseña destacada.
+1. Pulsa la portada de un libro en el catálogo, o el título de un libro en una de las reseñas recientes.
 2. Se abre su ficha (`detalle.php`) con la portada, el título, el autor, el género, el año, el estado de lectura y la valoración media de las reseñas.
 3. Debajo está el **Resumen** (sinopsis) y, si el libro tiene fragmento de audiolibro, un reproductor para escucharlo. Ahora lo tienen *Frankenstein* y *Orgullo y prejuicio*.
 4. Al final de la ficha están las **Reseñas** de otros lectores.
 
 ![Ficha de un libro con el resumen, el audio y las reseñas](img/guia/03-detalle.webp)
 
-Al volver al catálogo, junto al título aparece **Última lectura consultada** con el título del último libro que abriste. Se guarda en una cookie durante 30 días.
+Al volver al catálogo, junto al título aparece **Última lectura consultada** con el último libro que abriste. El título es un enlace: al pulsarlo vuelves a su ficha. Se guarda en una cookie durante 30 días.
 
 ## 4. Registrarse e iniciar sesión
 
@@ -49,8 +49,8 @@ Al volver al catálogo, junto al título aparece **Última lectura consultada** 
 1. Pulsa **Login** en la cabecera.
 2. En la página de acceso, abre la pestaña **Registrarse**.
 3. Rellena el nombre completo, el nombre de usuario (de 3 a 20 caracteres), el correo y la contraseña dos veces (mínimo 6 caracteres).
-4. Acepta los términos y pulsa **Registrar**.
-5. Si algún dato no es válido, el formulario lo indica junto al campo. Si todo es correcto, entras directamente con la sesión iniciada.
+4. Pulsa **Registrar**.
+5. Si algún dato no es válido, se indica qué hay que corregir. Si todo es correcto, entras directamente con la sesión iniciada.
 
 ![Pestaña de registro](img/guia/04-registro.webp)
 
@@ -107,14 +107,16 @@ El estado es común para todo el club: lo ven así todos los usuarios.
 
 1. En la ficha del libro, baja hasta **Añadir una reseña**.
 2. Elige la **puntuación** (de 1 a 5 estrellas) y escribe el **comentario**.
-3. Pulsa **Publicar reseña**. Aparece el aviso «Tu reseña se ha publicado correctamente» y la reseña sale en la lista.
+3. El comentario debe tener entre 10 y 500 caracteres. Si falta la puntuación o el comentario es demasiado corto, el formulario lo indica junto al campo antes de enviarse.
+4. Pulsa **Publicar reseña**. Aparece el aviso «Tu reseña se ha publicado correctamente» y la reseña sale en la lista.
 
 ![Formulario para publicar una reseña](img/guia/09-publicar-resena.webp)
 
 ### Borrar
 
 1. En la lista de reseñas, las tuyas tienen el botón **Eliminar**. Solo puedes borrar tus propias reseñas.
-2. Pulsa **Eliminar**. Aparece el aviso «La reseña se ha eliminado».
+2. Pulsa **Eliminar**. El navegador pregunta «¿Seguro que quieres eliminar tu reseña?».
+3. Pulsa **Aceptar** para borrarla o **Cancelar** para dejarla como está. Si la borras, aparece el aviso «La reseña se ha eliminado».
 
 ![Reseña propia con el botón Eliminar](img/guia/10-borrar-resena.webp)
 
@@ -125,9 +127,10 @@ El estado es común para todo el club: lo ven así todos los usuarios.
 *Necesita iniciar sesión.*
 
 1. Abre la ficha del libro y pulsa **Eliminar libro**.
-2. El libro se borra junto con su portada, su audio y todas sus reseñas, y vuelves al catálogo.
+2. El navegador pregunta «¿Seguro que quieres eliminar este libro? También se borrarán sus reseñas.». Con **Cancelar** no se borra nada.
+3. Si pulsas **Aceptar**, el libro se borra junto con su portada, su audio y todas sus reseñas, y vuelves al catálogo.
 
-> **Atención:** no se pide confirmación y no se puede deshacer.
+> **Atención:** una vez confirmado, no se puede deshacer.
 
 El botón **Eliminar libro** es el rojo de la ficha, junto a **Editar libro** (se ve en la captura del apartado 7).
 
@@ -138,6 +141,7 @@ No necesita iniciar sesión: los favoritos se guardan en una cookie de tu navega
 1. En la ficha de un libro, pulsa **Añadir a favoritos**.
 2. El botón cambia a **Quitar de favoritos**. Si vuelves a abrir el libro más tarde, seguirá marcado.
 3. Para quitarlo, pulsa **Quitar de favoritos**.
+4. En el catálogo, junto al título, aparece **Tus favoritos** con los 5 últimos libros que has marcado, del más reciente al más antiguo. Cada título es un enlace a su ficha.
 
 Como se guardan en el navegador, los favoritos no se comparten entre dispositivos ni entre navegadores distintos.
 
