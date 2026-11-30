@@ -217,7 +217,7 @@ require_once __DIR__ . "/includes/header.php";
             <?php endif; ?>
 
             <!-- Portada e información del libro -->
-            <div class="row g-5 align-items-center">
+            <div class="row g-4 g-md-5 align-items-center">
                 <div class="col-md-5">
                     <div class="detalle-portada">
                         <div class="portada">
