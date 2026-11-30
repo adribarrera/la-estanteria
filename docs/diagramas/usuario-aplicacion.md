@@ -14,6 +14,7 @@ flowchart TD
     ficha --> favorito["Marcar / desmarcar favorito<br/>(cookie favoritos)"]
     ficha --> ultimo["Se guarda el último libro consultado<br/>(cookie ultimoLibro)"]
     ultimo -->|"Aviso en el catálogo"| catalogo
+    favorito -->|"Tus favoritos en el catálogo"| catalogo
 
     %% Inicio de sesión: la decisión que separa visitante y usuario registrado
     catalogo --> login["Iniciar sesión / Registrarse<br/>(login.php)"]
@@ -27,8 +28,8 @@ flowchart TD
     registrado --> editar["Editar los datos de un libro<br/>(formulario.php?id=)"]
     registrado --> estado["Cambiar el estado de lectura<br/>(pendiente, leyendo, leído)"]
     registrado --> resena["Publicar una reseña de 1 a 5"]
-    registrado --> borrarResena["Borrar sus propias reseñas"]
-    registrado --> borrarLibro["Eliminar un libro"]
+    registrado --> borrarResena["Borrar sus propias reseñas<br/>(pide confirmación)"]
+    registrado --> borrarLibro["Eliminar un libro<br/>(pide confirmación)"]
     registrado --> logout(["Cerrar sesión<br/>(logout.php)"])
     logout -->|"Vuelve como visitante"| catalogo
 ```

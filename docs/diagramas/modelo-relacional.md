@@ -10,7 +10,7 @@ erDiagram
     usuarios {
         INT id_usuario PK "AUTO_INCREMENT"
         VARCHAR_120 nombre_completo "NOT NULL"
-        VARCHAR_50 nombre_usuario UK "NOT NULL"
+        VARCHAR_20 nombre_usuario UK "NOT NULL"
         VARCHAR_150 email UK "NOT NULL"
         VARCHAR_255 password_hash "NOT NULL"
         DATETIME fecha_registro "DEFAULT CURRENT_TIMESTAMP"
