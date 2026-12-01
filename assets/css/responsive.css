@@ -1,0 +1,173 @@
+/* Adaptación a pantallas pequeñas (breakpoints md y sm de Bootstrap) */
+
+/* ---------- Móvil y tablet (menos de 768px) ---------- */
+@media (max-width: 767.98px) {
+    :root {
+        --margen: 18px;
+    }
+
+    .seccion {
+        padding-top: 44px;
+        padding-bottom: 44px;
+    }
+
+    #resenas-recientes {
+        scroll-margin-top: 90px;
+    }
+
+    /* Cabecera y navbar (menú hamburguesa) */
+    .cabecera {
+        min-height: 82px;
+        padding-top: 16px;
+        padding-bottom: 16px;
+        gap: 10px;
+    }
+
+    .marca {
+        gap: 8px;
+        font-size: 15px;
+    }
+
+    .marca-icono {
+        width: 34px;
+        height: 34px;
+    }
+
+    /* Menú desplegado en columna */
+    .cabecera-acciones {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .buscador {
+        width: 100%;
+    }
+
+    .barra-enlaces {
+        border-bottom: 0;
+    }
+
+    .barra-enlaces .navbar-nav {
+        gap: 0;
+        padding-bottom: 8px;
+    }
+
+    /* Subrayado solo bajo el texto */
+    .barra-enlaces .navbar-nav a {
+        align-self: flex-start;
+        padding: 12px 0;
+    }
+
+    /* Títulos */
+    .encabezado-seccion {
+        flex-direction: column;
+        align-items: flex-start;
+        margin-bottom: 30px;
+    }
+
+    .encabezado-seccion>p,
+    .datos-lector {
+        max-width: 280px;
+        text-align: left;
+    }
+
+    .encabezado-seccion h1 {
+        font-size: 31px;
+    }
+
+    .encabezado-seccion h2,
+    .seccion-resumen h2 {
+        font-size: 26px;
+    }
+
+    /* Catálogo y reseñas */
+    .lista-generos {
+        gap: 44px;
+    }
+
+    .genero-titulo {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .genero-titulo h2 {
+        font-size: 15px;
+    }
+
+    .genero-linea {
+        flex-basis: 100%;
+    }
+
+    .resena {
+        padding: 20px;
+    }
+
+    /* Detalle */
+    .detalle-portada {
+        width: min(76vw, 300px);
+    }
+
+    .info-libro h1 {
+        font-size: 43px;
+    }
+
+    .caja-info {
+        margin-top: 30px;
+        padding: 16px 20px;
+    }
+
+    .caja-info dl>div {
+        grid-template-columns: 84px 1fr;
+    }
+
+    .caja-resumen {
+        padding: 22px;
+    }
+
+    .caja-resumen p {
+        font-size: 16px;
+    }
+
+    .resenas-apiladas .resena {
+        display: block;
+    }
+
+    .resenas-apiladas .resena>p {
+        margin-top: 18px;
+        padding-left: 0;
+        border-left: 0;
+    }
+
+    /* Formularios */
+    .tarjeta-form {
+        padding: 28px 20px 30px;
+    }
+
+    .cabecera-form h1 {
+        font-size: 36px;
+    }
+
+    .form-acciones {
+        flex-direction: column;
+    }
+
+    .btn {
+        width: 100%;
+    }
+
+    /* Pie */
+    .pie {
+        min-height: 146px;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 20px;
+    }
+}
+
+/* ---------- Móvil pequeño (menos de 576px) ---------- */
+@media (max-width: 575.98px) {
+    .rejilla-libros {
+        gap: 14px;
+    }
+}
