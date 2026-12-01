@@ -8,7 +8,7 @@ Todas las portadas las he montado en GIMP a partir de una plantilla propia: una 
 
 | Archivo | Fuente | Autor de la foto | Licencia | Herramienta |
 |---|---|---|---|---|
-| `img/portadas/dune_portada.webp` | Pexels | No se anotó al descargarla (ver nota) | Licencia Pexels | GIMP |
+| `img/portadas/dune_portada.webp` | [Pexels](https://www.pexels.com/) | No se anotó al descargarla (ver nota) | Licencia Pexels | GIMP |
 | `img/portadas/nombre_viento_portada.webp` | [Pexels](https://www.pexels.com/photo/8757601/) | Mohammed Yousif | Licencia Pexels | GIMP |
 | `img/portadas/don_quijote_portada.webp` | [Pexels](https://www.pexels.com/photo/6007183/) | Huys Photography | Licencia Pexels | GIMP |
 | `img/portadas/frankenstein_portada.webp` | [Pexels](https://www.pexels.com/photo/12889586/) | anish | Licencia Pexels | GIMP |
@@ -63,7 +63,7 @@ Las portadas no copian las de ninguna editorial: son diseños nuestros hechos co
 
 | Archivo | Fuente | Autoría | Licencia | Herramienta |
 |---|---|---|---|---|
-| `audio/audiolibroorgulloyprejuicio_muestra.mp3` | LibriVox, *Orgullo y prejuicio* (Vol. 1), capítulo I | Jane Austen; traducción de José Jordán de Urríes y Azara; leído por Victor Villarraza | Dominio público | FFmpeg |
+| `audio/audiolibroorgulloyprejuicio_muestra.mp3` | [LibriVox](https://librivox.org/orgullo-y-prejuicio1-by-jane-austen/), *Orgullo y prejuicio* (Vol. 1), capítulo I | Jane Austen; traducción de José Jordán de Urríes y Azara; leído por Victor Villarraza | Dominio público | FFmpeg |
 | `audio/audiolibro_frankenstein.mp3` | [LibriVox](https://librivox.org/frankenstein-el-moderno-prometeo-by-mary-wollstonecraft-shelley/), *Frankenstein (El moderno Prometeo)*, Cartas I-III | Mary Shelley; traducción de L. Costarias; leído por Victor Villarraza | Dominio público | FFmpeg |
 
 **Orgullo y prejuicio.** Es el comienzo del primer capítulo. Con FFmpeg le quité la presentación de LibriVox, lo dejé en unos 45 segundos, le puse fundidos al principio y al final, igualé el volumen y lo pasé a mono a 96 kbps. El comando fue este:
